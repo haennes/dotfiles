@@ -72,7 +72,7 @@
       praxisbericht = semdir 5 "praxisbericht";
       seminararbeit = semdir 5 "seminararbeit";
 
-      dcmd = semdir 6 "DCMC";
+      dcmc = semdir 6 "DCMC";
       fem = semdir 6 "FEM";
       is = semdir 6 "IS";
       NM = semdir 6 "NM";
