@@ -187,8 +187,8 @@ in
           "$mod, b, togglespecialworkspace, browser"
           "$mod, z, togglespecialworkspace, passwords"
           "$mod, i, togglespecialworkspace, music"
-          "$mod, period, exec, ${scripts.switchmonitor} -n"
-          "$mod, comma, exec, ${scripts.switchmonitor} -p"
+           "$mod, period, exec, ${scripts.switchmonitor} next"
+           "$mod, comma, exec, ${scripts.switchmonitor} prev"
 
           # touch workspaces
           " , edge:l:r, workspace, e-1"
