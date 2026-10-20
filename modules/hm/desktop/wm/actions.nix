@@ -69,6 +69,52 @@ let
     swaymsg workspace (workspace-cycle -1)
   '';
 
+  # sway-only: focus the next/previous monitor. `focus output right/left` only
+  # matches horizontally adjacent outputs, never wraps, and fails outright for
+  # vertical layouts, so cycle the outputs explicitly instead: resolve the
+  # focused workspace's output, then step through the active outputs sorted by
+  # layout position (left to right, then top to bottom) — sway's internal
+  # get_outputs order is undocumented and can change across hotplug.
+  monitorCycleScript = /* nu */ ''
+    def monitor-cycle [dir: int] {
+      let names = (
+        swaymsg -t get_outputs
+        | from json
+        | where active == true
+        | each {|o|
+            let r = ($o.rect? | default { x: 0, y: 0 })
+            { x: $r.x, y: $r.y, name: $o.name }
+          }
+        | sort-by x y
+        | get name
+      )
+      let current = (swaymsg -t get_workspaces | from json | where focused == true | get 0.output)
+
+      let idx = ($names | enumerate | where item == $current | get 0?.index?)
+
+      if $idx == null {
+        $names | first
+      } else {
+        let len = ($names | length)
+        $names | get ((($idx + $dir + $len) mod $len))
+      }
+    }
+  '';
+  monitorNext = pkgs.writers.writeNu "monitor-next" {
+    makeWrapperArgs = [ "--prefix" "PATH" ":" swaymsgPath ];
+  } /* nu */ ''
+    ${monitorCycleScript}
+
+    swaymsg focus output (monitor-cycle 1)
+  '';
+  monitorPrev = pkgs.writers.writeNu "monitor-prev" {
+    makeWrapperArgs = [ "--prefix" "PATH" ":" swaymsgPath ];
+  } /* nu */ ''
+    ${monitorCycleScript}
+
+    swaymsg focus output (monitor-cycle -1)
+  '';
+
   # sway-only: special workspaces (web/tasks/chat) behave like hyprland's
   # `togglespecialworkspace`: from a normal workspace you go to the special
   # one, from the special you return to the remembered last normal workspace,
@@ -220,9 +266,10 @@ rec {
     "exec ${workspaceSwitchScript} ${toString n}";
   workspaceToOutputRel = rel: mk "movecurrentworkspacetomonitor ${relMonitorHyprland rel}" "move workspace to output ${relSwaylr rel}";
 
-  # focus the next/previous monitor (hyprland: `focusmonitor +1`; sway: `focus
-  # output next`, which cycles through outputs in configuration order)
-  switchMonitor = rel: mk "focusmonitor ${relMonitorHyprland rel}" "focus output ${relSwaylr rel}";
+  # focus the next/previous monitor (hyprland: `focusmonitor +1`; sway: a cycle
+  # script that resolves the focused output and focuses the next/previous
+  # active output by name — directional `focus output` targets don't wrap)
+  switchMonitor = rel: mk "focusmonitor ${relMonitorHyprland rel}" "exec ${if rel > 0 then monitorNext else monitorPrev}";
 
   # named special workspaces. hyprland: `togglespecialworkspace`; sway: the
   # workspace-toggle script (remembers/returns to the last normal workspace).
