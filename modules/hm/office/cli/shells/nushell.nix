@@ -18,6 +18,9 @@ in
   config = mkIf config.my.office.cli.shells.nushell.enable {
     programs.nushell = {
       enable = true;
+      settings = {
+        edit_mode = "helix";
+      };
     };
   };
 }
