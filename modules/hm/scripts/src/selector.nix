@@ -198,7 +198,7 @@ in
       ${scripts.monitorsetup}
       ;;
   "monitor disable all ext")
-      ${hm-config.my.desktop.monitors.disable_ext_monitors}
+      ${lib.getExe hm-config.my.desktop.monitors.disable_ext_monitors}
       ;;
   "monitor setup gui")
       ${pkgs.wdisplays}/bin/wdisplays
