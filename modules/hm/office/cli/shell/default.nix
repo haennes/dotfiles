@@ -15,4 +15,13 @@ in
     ./smartcd.nix
     ./fzftui.nix
   ];
+
+  config = lib.mkIf config.my.office.cli.shell.enable {
+    home.shell = {
+      enableBashIntegration = config.programs.bash.enable;
+      enableFishIntegration = config.programs.fish.enable;
+      enableShellIntegration = config.programs.nushell.enable;
+      enableZshIntegration = config.programs.zsh.enable;
+    };
+  };
 }
