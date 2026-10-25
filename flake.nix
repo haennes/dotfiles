@@ -26,8 +26,8 @@ rec {
       # keep-sorted end
     ];
   };
-  # inputs.self.submodules = true; #FIXME this is an upstream bug
   inputs = {
+    self.submodules = true; #FIXME this is an upstream bug
     nixpkgs-stable.url = "nixpkgs/nixos-26.05";
     nixpkgs-master.url = "github:nixos/nixpkgs";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
