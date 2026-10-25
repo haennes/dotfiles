@@ -1180,11 +1180,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1766266289,
-        "narHash": "sha256-zQkCzWU8C3seKcBMnhXlnUA5WUQapHCD+Powc1FTrF0=",
+        "lastModified": 1792847190,
+        "narHash": "sha256-i8Id0Sk6++DQ9kWX7OS9NB2UB88D/beWI8FVweSoadE=",
         "owner": "haennes",
         "repo": "fs-bookmarks.nix",
-        "rev": "521b45ee290c6cf02bbce855120b19807de127a6",
+        "rev": "5fa846bb46356c858f4880cbb1348f91f4f2d11a",
         "type": "github"
       },
       "original": {
