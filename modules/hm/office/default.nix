@@ -27,5 +27,6 @@ in
     ./knowledgemgmt
     ./present.nix
     ./diff.nix
+    ./gaming
   ];
 }
