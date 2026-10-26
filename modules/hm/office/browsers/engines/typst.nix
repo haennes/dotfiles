@@ -49,4 +49,16 @@
     inherit updateInterval;
   };
 
+  "typst-snips" = {
+    urls = [ { template = "https://snippyst.com/snippets?search={searchTerms}&sortBy=createdAt&sortOrder=desc&tags=%5B%5D&versions=%5B%5D"; } ];
+    definedAliases = [
+      # keep-sorted start sticky_comments=no block=yes
+      "<typsnip"
+      # keep-sorted end
+    ];
+    icon = favicon "typst.app";
+    inherit updateInterval;
+    
+  };
+
 }
