@@ -31,6 +31,7 @@ in
       gcpp = "${scripts.gcpp}";
 
       wwhich = "${scripts.wwhich}";
+      kw = "${scripts.kw}";
 
       loc = "${pkgs.tokei}/bin/tokei";
 
