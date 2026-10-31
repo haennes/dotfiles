@@ -25,7 +25,7 @@ in
           "application/gzip" = [ "${globals.archive}.desktop" ];
           "application/msword" = [ "${globals.docs}.desktop" ];
           # documents
-          "application/pdf" = [ "${globals.pdf}.desktop" ];
+          "application/pdf" = [ "org.pwmt.zathura.desktop" ];
           "application/vnd.ms-excel" = [ "${globals.docs}.desktop" ];
           "application/vnd.ms-powerpoint" = [ "${globals.docs}.desktop" ];
           "application/vnd.oasis.opendocument.text" = [ "${globals.docs}.desktop" ];
