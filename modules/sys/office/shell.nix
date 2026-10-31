@@ -15,6 +15,7 @@ in
   config = mkIf config.my.office.shell.enable {
     # Set up zsh
     programs.zsh.enable = true;
+    programs.nushell.enable = true;
     users.defaultUserShell = pkgs.zsh;
     # Set up starship
     #TODO determine if this changes ANYTHING
