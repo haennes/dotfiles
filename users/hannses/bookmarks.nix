@@ -73,6 +73,7 @@
       seminararbeit = semdir 5 "seminararbeit";
 
       dcmc = semdir 6 "DCMC";
+      dqcp = semdir 6 "DQCP";
       fem = semdir 6 "FEM";
       is = semdir 6 "IS";
       NM = semdir 6 "NM";
