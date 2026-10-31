@@ -28,5 +28,6 @@ in
     ./present.nix
     ./diff.nix
     ./gaming
+    ./scan.nix
   ];
 }
