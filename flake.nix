@@ -396,6 +396,7 @@ rec {
         wireguard-wrapper.nixosModules.wireguard-wrapper
         rot.nixosModules.default
         rot.nixosModules.rotcheckClient
+        ./cve/cve-2026-98432.nix
         # keep-sorted end
       ];
       client_modules = [
