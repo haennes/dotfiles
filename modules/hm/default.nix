@@ -9,5 +9,6 @@
     ./desktop
     ./office
     ./state-version.nix
+    ./vpn.nix
   ];
 }
