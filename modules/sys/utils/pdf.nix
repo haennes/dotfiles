@@ -16,6 +16,7 @@ in
     environment.systemPackages = with pkgs; [
       diff-pdf
       pdfarranger
+      poppler-utils
     ];
   };
 
