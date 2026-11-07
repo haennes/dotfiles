@@ -7,6 +7,67 @@
 }:
 let
   inherit (lib) mkEnableOption mkIf;
+  flexSrc = pkgs.fetchFromGitHub {
+    owner = "m4rch3n1ng";
+    repo = "tree-sitter-flex";
+    rev = "ba7ed75dd3ef98c9046e76526f0ed3a18f3dcb63";
+    hash = "sha256-IMfuXWblYzFdlS9YoRWOluaoTN8QHZjkDtyKS2NuOiA=";
+  };
+
+  flexGrammar = pkgs.tree-sitter.buildGrammar {
+    language = "flex";
+    version = "unstable";
+    src = flexSrc;
+  };
+  bisonSrc = pkgs.fetchFromGitLab {
+    owner = "btuin2";
+    repo = "tree-sitter-bison";
+    rev = "main";            # pin to a commit
+    hash = lib.fakeHash;     # fill in from the build error
+  };
+  bisonGrammar = pkgs.tree-sitter.buildGrammar {
+    language = "bison";
+    version = "unstable";
+    src = bisonSrc;
+    # generate = true;      # uncomment if src/parser.c isn't committed
+  };
+bisonFlexLsp = pkgs.buildNpmPackage {
+    pname = "bison-flex-lang";
+    version = "1.4.1";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "theodevelop";
+      repo = "bison-flex-lang";
+      rev = "v1.4.1";            # tag seen in the release notes
+      hash = "sha256-f83gXIjWXyDcVqEKPi0zObS94qeSfThQWsRusazpK2Q=";       # fill in from the first build error
+    };
+
+    npmDepsHash = "sha256-Z1Eoh/UPS84iYRpra1b3G+Ni68Fmje7xi9nJLyA8x+4=";  # fill in from the second build error
+
+    # Their prod build is `npm run compile` (skip `vsce package`, we don't need the .vsix)
+    npmBuildScript = "compile";
+
+    # vsce/electron-style devDeps sometimes try to download things; skip install scripts if it fails
+    npmFlags = [ "--ignore-scripts" ];
+
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+
+    installPhase = ''
+      runHook preInstall
+
+      npm prune --omit=dev --no-audit --no-fund
+
+      mkdir -p $out/lib/bison-flex-lang
+      cp -r . $out/lib/bison-flex-lang
+
+      # GUESS: adjust the entry point to the real server file (see grep below)
+      makeWrapper ${pkgs.nodejs}/bin/node $out/bin/bison-flex-lsp \
+        --add-flags "$out/lib/bison-flex-lang/dist/server/server.js" \
+        --add-flags "--stdio"
+
+      runHook postInstall
+    '';
+  };
 in
 {
   options.my.office.editors.helix.enable = mkEnableOption "helix text editor" // {
@@ -55,7 +116,7 @@ in
       {
         enable = true;
         defaultEditor = true;
-        package = inputs.helix.packages.x86_64-linux.helix;
+        # package = inputs.helix.packages.x86_64-linux.helix;
         extraPackages = with pkgs; [
           # keep-sorted start sticky_comments=no block=yes
           # config.programs.nix-search-tv-script.outputPackage
@@ -126,6 +187,9 @@ in
                 outputPath = "$root/$dir/$name";
               };
             };
+            bison-flex = {
+              command = "${bisonFlexLsp}/bin/bison-flex-lsp";
+            };
           };
           language = [
             {
@@ -162,6 +226,22 @@ in
             }
             { name = "diff"; }
             { name = "dhall"; }
+            {
+              name = "flex";
+              scope = "source.flex";
+              file-types = [ "l" "lex" "flex" ];
+              comment-token = "//";
+              indent = { tab-width = 2; unit = "  "; };
+              language-servers = [ "bison-flex" ];
+            }
+            {
+              name = "bison";
+              scope = "source.bison";
+              file-types = [ "y" "yy" "ypp" ];
+              comment-token = "//";
+              indent = { tab-width = 2; unit = "  "; };
+              language-servers = [ "bison-flex" ];
+            }
           ];
         };
 
@@ -230,5 +310,14 @@ in
           };
         };
       };
+      xdg.configFile = {
+        
+      "helix/runtime/queries/flex".source = "${flexSrc}/queries";
+      "helix/runtime/grammars/flex.so".source = "${flexGrammar}/parser";
+
+      "helix/runtime/queries/bison".source = "${bisonGrammar}/queries";
+      "helix/runtime/grammars/bison.so".source = "${bisonSrc}/parser";
+      };
+
   };
 }
