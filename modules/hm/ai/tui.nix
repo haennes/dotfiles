@@ -34,6 +34,10 @@ in
             "nix flake metadata *" = "allow";
             "nix log *" = "allow";
             "grep *" = "allow";
+            "mkdir -p .logs" = "allow";
+            "mkdir -p ./.logs" = "allow";
+            "mkdir .logs" = "allow";
+            "mkdir ./.logs" = "allow";
           };
           "edit" = "allow";
           "write" = "allow";
