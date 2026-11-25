@@ -184,13 +184,15 @@ in
         }
         // all_pcs_minimal
         // servers;
-        "hannses__SignalBackup".devices = {
-          inherit handyHannes;
-          versioning.trashcan = {
-            cleanoutDays = "5";
+        "hannses__SignalBackup" = {
+          devices = {
+            inherit handyHannes;
+          }
+          // servers;
+          versioning.trashcan.params = {
+            cleanoutDays = 5;
           }; # disable versioning to not overwhelm server storage
-        }
-        // servers;
+        };
         "hannses__DownloadHandy".devices = {
           inherit handyHannes;
         }
