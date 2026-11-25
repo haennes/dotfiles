@@ -28,6 +28,7 @@ in
     ./present.nix
     ./diff.nix
     ./gaming
+    ./game-engines
     ./scan.nix
   ];
 }
