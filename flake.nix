@@ -488,6 +488,7 @@ rec {
             allowUnfreePredicate =
               pkg:
               builtins.elem (lib.getName pkg) [
+                "claude-code"
                 "obsidian"
                 "lutris"
                 "steam"
