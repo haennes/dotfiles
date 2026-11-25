@@ -19,7 +19,7 @@
     ./vms.nix
     ./zfs.nix
     ./hang.nix
-    inputs.esw-machines.nixosModules.default
+    ../mkhh-website.nix
     # keep-sorted end
   ];
 
@@ -56,13 +56,5 @@
   services.wireguard-wrapper.enable = true;
 
   networking.hostName = "deus"; # Define your hostname.
-  services.esw-machines = {
-    enable = true;
-    port = config.ports.ports.curr_ports.esw;
-    domain = "0.0.0.0";
-    user = config.services.syncthing.user;
-    dataFilePath = "${config.services.syncthing.settings.folders."esw-machine__esw-machines".path}/esw";
-  };
-  networking.firewall.allowedTCPPorts = [ config.ports.ports.curr_ports.esw ];
 
 }

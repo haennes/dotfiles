@@ -53,6 +53,7 @@ let
         tabula_1
         tabula_3
         proserpina_1
+        proserpina_2
         fons
         fabulinus
         ;
@@ -233,7 +234,12 @@ in
         }
         // all_pcs_minimal;
         "esw-machine__esw-machines".devices = {
-          inherit fabulinus proserpina_1 deus;
+          inherit fabulinus proserpina_1 proserpina_2 deus;
+        }
+        // servers;
+        # gesw sqlite db, only safe as long as one gesw instance writes at a time (pons: backup upstream)
+        "esw-machine__eswg".devices = {
+          inherit proserpina_1 proserpina_2;
         }
         // servers;
         "scan" = {

@@ -13,6 +13,7 @@ let
     lib.my.recursiveMerge (
       map (source: {
         services.nginx.virtualHosts.${source} = {
+          http2 = false;
           enableACME = true;
           forceSSL = true;
           globalRedirect = target;
@@ -45,6 +46,7 @@ let
           enableACME = !local;
           forceSSL = !local;
           listenAddresses = lib.mkIf local [ ips.pons.wg0 ];
+          http2 = false;
           locations = {
             "/" = {
               proxyPass = "http${https_str}://${target_ip}${target_port_str}";
@@ -73,38 +75,62 @@ let
           { }
       )
     );
+  # upstream ${name} over backends + vhosts for all fqdns + ha{n}.${ha_domain} per backend (1-indexed)
+  # location: extra attrs merged into every "/" location (proxyPass is set by this function)
+  create_ha =
+    {
+      name,
+      fqdns,
+      backends, # [ { ip, port, backup ? false } ]
+      ha_domain ? builtins.head fqdns,
+      location ? { },
+    }:
+    let
+      proxy =
+        fqdn: target:
+        create_simple_proxy_with_domain {
+          inherit fqdn;
+          target_ip = target;
+          custom_locations."/" = {
+            proxyPass = "http://${target}";
+            proxyWebsockets = true;
+          }
+          // location;
+        };
+      addr = b: "${b.ip}:${toString b.port}";
+    in
+    lib.my.recursiveMerge (
+      [
+        {
+          services.nginx.upstreams.${name}.servers = lib.listToAttrs (
+            map (
+              b:
+              lib.nameValuePair (addr b) (
+                if b.backup or false then
+                  { backup = true; }
+                else
+                  {
+                    fail_timeout = "3s";
+                    max_fails = 1;
+                  }
+              )
+            ) backends
+          );
+        }
+      ]
+      ++ map (fqdn: proxy fqdn name) fqdns
+      ++ lib.imap1 (i: b: proxy "ha${toString i}.${ha_domain}" (addr b)) backends
+    );
 in
 {
+  imports = [ ../mkhh-website.nix ];
+
   networking.firewall = {
     allowedTCPPorts = [
       80
       443
       ports.vertumnus.sshd
     ];
-  };
-
-  age.secrets."envffile-mkhh-website".file = ../../secrets/envffile-mkhh-website.age;
-  systemd.services.mkhh-website = {
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-
-    serviceConfig =
-      let
-        mkhh-website = inputs.mkhh-website.packages."x86_64-linux".default;
-      in
-      {
-        # WorkingDirectory = "${mkhh-website}";
-        # WorkingDirectory = "${mkhh-website}/server";
-
-        ExecStart = "${pkgs.nodejs}/bin/node ${mkhh-website}/share/server/server.mjs";
-        EnvironmentFile = "${config.age.secrets."envffile-mkhh-website".path}";
-
-        Restart = "always";
-        Environment = [
-          "PORT=4000"
-          "pm_id=1"
-        ];
-      };
   };
 }
 // lib.my.recursiveMerge [
@@ -133,28 +159,6 @@ in
             "${ips.tabula_1.wg0}:${toString ports.tabula_1.web}" = { };
             #"${ips.tabula_2.wg0}:${toString ports.tabula_2.web}" = { };
             "${ips.tabula_3.wg0}:${toString ports.tabula_3.web}" = { };
-          };
-        };
-        esw = {
-          servers = {
-            "${ips.fabulinus.wg0}:${toString ports.fabulinus.esw}" = {
-              backup = true;
-            };
-            "${ips.proserpina_1.wg0}:${toString ports.proserpina_1.esw}" = {
-              fail_timeout = "3s";
-              max_fails = 1;
-            };
-          };
-        };
-        gesw = {
-          servers = {
-            "${ips.fabulinus.wg0}:${toString ports.fabulinus.gesw}" = {
-              backup = true;
-            };
-            "${ips.proserpina_1.wg0}:${toString ports.proserpina_1.gesw}" = {
-              fail_timeout = "3s";
-              max_fails = 1;
-            };
           };
         };
       };
@@ -186,51 +190,51 @@ in
       extraConfig = "client_max_body_size 20G;"; # lfs
     };
   })
-  (create_simple_proxy_with_domain {
-    fqdn = "esw.hannses.de";
-    target_ip = "esw";
+  (create_ha {
+    name = "esw";
+    fqdns = [
+      "esw.hannses.de"
+      "esw.borbitter.eu"
+    ];
+    backends = [
+      {
+        ip = ips.proserpina_1.wg0;
+        port = ports.proserpina_1.esw;
+      }
+      {
+        ip = ips.proserpina_2.wg0;
+        port = ports.proserpina_2.esw;
+        backup = true;
+      }
+    ];
   })
-  (create_simple_proxy_with_domain {
-    fqdn = "esw.borbitter.eu";
-    target_ip = "esw";
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "gesw.hannses.de";
-    target_ip = "gesw";
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "gesw.borbitter.eu";
-    target_ip = "gesw";
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "ha1.esw.hannses.de";
-    target_ip = ips.proserpina_1.wg0;
-    target_port = ports.proserpina_1.esw;
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "ha2.esw.hannses.de";
-    target_ip = ips.deus.wg0;
-    target_port = ports.deus.esw;
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "ha1.gesw.hannses.de";
-    target_ip = ips.proserpina_1.wg0;
-    target_port = ports.proserpina_1.gesw;
-  })
-  (create_simple_proxy_with_domain {
-    fqdn = "ha2.gesw.hannses.de";
-    target_ip = ips.deus.wg0;
-    target_port = ports.deus.gesw;
+  (create_ha {
+    name = "gesw";
+    fqdns = [
+      "gesw.hannses.de"
+      "gesw.borbitter.eu"
+    ];
+    backends = [
+      {
+        ip = ips.proserpina_1.wg0;
+        port = ports.proserpina_1.gesw;
+      }
+      {
+        ip = ips.proserpina_2.wg0;
+        port = ports.proserpina_2.gesw;
+        backup = true;
+      }
+    ];
   })
 
-  (create_simple_proxy_with_domain {
-    fqdn = "cloud.hannses.de";
-    target_ip = ips.dea.wg0;
-    #https = true;
-    custom_settings = {
-      extraConfig = "client_max_body_size ${config.nextcloud_max_size};";
-    };
-  })
+  # (create_simple_proxy_with_domain {
+  #   fqdn = "cloud.hannses.de";
+  #   target_ip = ips.dea.wg0;
+  #   #https = true;
+  #   custom_settings = {
+  #     extraConfig = "client_max_body_size ${config.nextcloud_max_size};";
+  #   };
+  # })
 
   (create_simple_proxy_with_domain {
     fqdn = "hyrda.local.hannses.de";
@@ -264,10 +268,25 @@ in
     ];
     target = "mkhh-ev.de";
   })
-  (create_simple_proxy_with_domain {
-    fqdn = "mkhh-ev.de";
-    target_ip = "localhost";
-    target_port = 4000;
-    set_header = true;
+  (create_ha {
+    name = "mkhh";
+    fqdns = [ "mkhh-ev.de" ];
+    ha_domain = "mkhh.hannses.de";
+    backends = [
+      {
+        ip = "127.0.0.1";
+        port = ports.pons.mkhh-website;
+      }
+      {
+        ip = ips.deus.wg0;
+        port = ports.deus.mkhh-website;
+        backup = true;
+      }
+    ];
+    # keep Host = localhost as before, the upstream name would leak into it otherwise
+    location = {
+      recommendedProxySettings = false;
+      extraConfig = "proxy_set_header Host localhost;";
+    };
   })
 ]

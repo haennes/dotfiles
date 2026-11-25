@@ -8,6 +8,7 @@ hostname:
 }:
 let
   inherit (lib) mapAttrs;
+  gesw_dir = config.services.syncthing.settings.folders."esw-machine__eswg".path;
 in
 {
   imports = [
@@ -30,8 +31,8 @@ in
     mkdir -p /persist/esw-machines
     touch  /persist/esw-machines/esw
     chown -R ${config.services.esw-machines.user}:${config.services.esw-machines.user} /persist/esw-machines
-    mkdir -p /persist/eswg
-    chown -R ${config.services.gemeinschaftsraum-buchung.user}:${config.services.gemeinschaftsraum-buchung.user} /persist/eswg
+    mkdir -p ${gesw_dir}
+    chown -R ${config.services.gemeinschaftsraum-buchung.user}:${config.services.gemeinschaftsraum-buchung.group} ${gesw_dir}
   '';
 
   services.syncthing-wrapper = {
@@ -52,11 +53,14 @@ in
 
   services.gemeinschaftsraum-buchung = {
     enable = true;
+    # same user as syncthing, so the synced db stays writable
+    user = config.services.esw-machines.user;
+    group = config.services.esw-machines.user;
     origin = null;
     host = "0.0.0.0";
     port = config.ports.ports.curr_ports.gesw;
     openFirewall = true;
-    dbDir = "/persist/eswg";
+    dbDir = gesw_dir;
 
     hausPasswortFile = config.age.secrets.hausPasswortFile.path;
     sessionSecretFile = config.age.secrets.sessionSecretFile.path;
