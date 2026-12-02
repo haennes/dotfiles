@@ -4,7 +4,7 @@ let
 in
 {
   options.my.hardware.fwupd.enable = mkEnableOption "fwupd" // {
-    default = config.my.hardware.enable;
+    default = false;
   };
   config = mkIf config.my.hardware.fwupd.enable {
     services.fwupd.enable = true;
