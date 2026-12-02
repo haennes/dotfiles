@@ -21,6 +21,31 @@ in
   config = mkIf config.my.identity.passwords.enable {
     programs.keepassxc = {
       enable = true;
+      # read-only once declared; KeeShare is left out on purpose (would put its private key in the store)
+      settings = {
+        General.ConfigVersion = 2;
+        Browser.Enabled = true;
+        # secret service provider, used by gpg-agent's pinentry (see identity/gpg.nix)
+        FdoSecrets = {
+          Enabled = true;
+          ConfirmAccessItem = true;
+          ShowNotification = true;
+        };
+        GUI = {
+          ApplicationTheme = "dark";
+          HidePasswords = true;
+          TrayIconAppearance = "monochrome-light";
+        };
+        PasswordGenerator = {
+          Length = 30;
+          SpecialChars = true;
+        };
+        SSHAgent.Enabled = true;
+        Security = {
+          LockDatabaseIdle = false;
+          LockDatabaseScreenLock = false;
+        };
+      };
     };
 
     programs.firefox.profiles.default.extensions.packages =
