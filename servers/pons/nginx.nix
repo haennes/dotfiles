@@ -200,11 +200,11 @@ in
       {
         ip = ips.proserpina_1.wg0;
         port = ports.proserpina_1.esw;
+        backup = true;
       }
       {
         ip = ips.proserpina_2.wg0;
         port = ports.proserpina_2.esw;
-        backup = true;
       }
     ];
   })
@@ -218,11 +218,11 @@ in
       {
         ip = ips.proserpina_1.wg0;
         port = ports.proserpina_1.gesw;
+        backup = true;
       }
       {
         ip = ips.proserpina_2.wg0;
         port = ports.proserpina_2.gesw;
-        backup = true;
       }
     ];
   })
