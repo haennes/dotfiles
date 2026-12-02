@@ -48,8 +48,8 @@ rec {
     };
     mcp-nixos = {
       # url = "git+file:///home/hannses/programming/mcp-nixos";
-      url = "github:haennes/mcp-nixos?ref=feat-custom-flakes";
-      # url = "github:utensils/mcp-nixos";
+      # url = "github:haennes/mcp-nixos?ref=feat-custom-flakes";
+      url = "github:utensils/mcp-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-joint-venture = {
