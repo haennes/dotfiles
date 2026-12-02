@@ -39,8 +39,10 @@ in
   what=$(echo "$choice" | paste -sd:)
 
   # replace any running inhibitor with the new selection
+  # a failed unit stays loaded and blocks reusing the name
   systemctl --user stop "$UNIT" 2>/dev/null
-  systemd-run --user --unit="$UNIT" --description="inhibit $what" \
+  systemctl --user reset-failed "$UNIT" 2>/dev/null
+  systemd-run --user --collect --unit="$UNIT" --description="inhibit $what" \
       ${pkgs.systemd}/bin/systemd-inhibit --what="$what" --who="selector" --why="manual inhibit" --mode=block \
       ${pkgs.coreutils}/bin/sleep infinity \
       && ${notify} "inhibit" "$what"
