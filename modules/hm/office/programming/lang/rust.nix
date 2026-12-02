@@ -18,5 +18,13 @@ in
       # rust-bin.nightly.latest.default
       # # cargo-generate
     ];
+    programs.cargo = {
+      enable = true;
+      # cargo itself comes from the system toolchain
+      package = null;
+      cargoHome = "${config.xdg.dataHome}/cargo";
+      # shared build dir instead of per-project ./target
+      settings.build.target-dir = "${config.xdg.cacheHome}/cargo/target";
+    };
   };
 }
