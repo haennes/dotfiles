@@ -36,7 +36,10 @@ in
     wayland.windowManager.sway = {
       enable = true;
       package = pkgs.swayfx;
-      systemd.enable = true;
+      systemd = {
+        enable = true;
+        variables = [ "--all" ];
+      };
       checkConfig = false;
 
       config =
@@ -112,11 +115,6 @@ in
               map_to_output = config.my.desktop.monitors.builtin;
             };
           };
-          startup = [
-            {
-              command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK && systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK";
-            }
-          ];
 
           window = {
             titlebar = false;
