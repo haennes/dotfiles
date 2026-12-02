@@ -251,7 +251,8 @@ rec {
       inputs.nixpkgs.follows = "nixpkgs";
     };
     pinentry-keepassxc = {
-      url = "github:amnore/pinentry-keepassxc";
+      # url = "github:amnore/pinentry-keepassxc";
+      url = "github:haennes/pinentry-keepassxc";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         rust-overlay.follows = "rust-overlay";
