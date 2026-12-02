@@ -78,8 +78,7 @@ in
   sleep
   shutdown
   color-picker
-  keep-unlocked
-  allow-lock
+  inhibit
   restart
   reboot
   kill
@@ -250,11 +249,8 @@ in
       ${pkgs.kitty}/bin/kitty /bin/sh
       ;;
 
-  "keep-unlocked")
-      systemctl stop --user hypridle
-      ;;
-  "allow-lock")
-      systemctl start --user hypridle
+  "inhibit")
+      ${scripts.inhibit}
       ;;
   "calc")
       ${scripts.calc}
