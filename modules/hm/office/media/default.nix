@@ -13,5 +13,6 @@ in
     ./zathura.nix
     ./vimiv.nix
     ./feh.nix
+    ./obs-studio.nix
   ];
 }
