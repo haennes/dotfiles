@@ -14,13 +14,6 @@ let
 in
 {
 
-  age.secrets = {
-    nextcloud_adminpass = {
-      file = ../../secrets/nextcloud/adminpass.age;
-      inherit group owner;
-    };
-  };
-
   users.users."nextcloud" = {
     isSystemUser = true;
     group = "nextcloud";
@@ -71,7 +64,6 @@ in
     home = NCdataDir;
 
     config = {
-      adminpassFile = config.age.secrets.nextcloud_adminpass.path;
       dbtype = "sqlite";
     };
     database.createLocally = true; # automatically generate a pgsql db
