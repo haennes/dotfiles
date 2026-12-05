@@ -8,5 +8,6 @@ in
   };
   imports = [
     ./platformio.nix
+    ./adb.nix
   ];
 }
