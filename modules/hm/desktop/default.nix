@@ -16,7 +16,6 @@ in
     ./nightlight.nix
     ./launchers
     ./bar.nix
-    ./portal.nix
     ./audio.nix
     ./screenshot.nix
     ./monitors.nix

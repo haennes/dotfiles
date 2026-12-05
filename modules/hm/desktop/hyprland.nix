@@ -32,6 +32,8 @@ in
       systemd.enable = true;
       xwayland.enable = true;
       configType = "hyprlang";
+      # portal comes from desktop/portal.nix; HM's override passes `hyprland`, which nixpkgs dropped
+      portalPackage = null;
 
       plugins = [
         #split-monitor-workspaces.packages.${pkgs.system}.split-monitor-workspaces
