@@ -510,7 +510,7 @@ rec {
               ];
           };
           overlaysBuilder = channels: [
-            (final: prev: { inherit (channels.nixpkgs-stable) firefox freecad; })
+            (final: prev: { inherit (channels.nixpkgs-stable) freecad; })
           ];
         };
         insecure = {
