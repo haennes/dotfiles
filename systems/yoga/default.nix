@@ -73,5 +73,10 @@
     user = config.services.syncthing.user;
   };
 
+  my.fs-watchers.w.devshell = true;
+  services.devshell-preload = {
+    roots = [ "/home/hannses/programming" ];
+  };
+
   my.office.modelling.kicad.enable = true;
 }

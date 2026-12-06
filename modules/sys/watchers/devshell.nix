@@ -34,7 +34,7 @@ in
     };
   };
 
-  config = mkIf config.my.fs-watchers.w.devshell {
+  config =
     let
       cfg = config.services.devshell-preload;
       # host system: must match where the watcher runs (the NixOS machine), not the remote builder.
@@ -43,56 +43,57 @@ in
 
       mkNuList = items:
         "[ ${lib.concatMapStringsSep ", " (p: "'${toString p}'") items} ]";
+      ignoreLiteral = mkNuList cfg.ignore;
 
       nuScript =
-        let
-          rootsLiteral = mkNuList cfg.roots;
-          ignoreLiteral = mkNuList cfg.ignore;
-        in
         pkgs.writeText "devshell-preload.nu" ''
-          # --- shared helpers -------------------------------------------------
-
-          def is-ignored [dir: string] {
+          export def is-ignored [dir: string] {
             let d = ($dir | path expand)
             $env.ignore_list
-              | any {|ig| if (str starts-with --string "$d/" --substring "$ig") { true } else { $d == $ig } }
+              | any {|ig|
+                  if (($d | str starts-with $"($ig)/") or ($d == $ig)) { true } else { false }
+                }
           }
 
-          def build-profile [$proj_dir: string, system: string] {
+          export def build-profile [$proj_dir: string, system: string] {
             let d = ($proj_dir | path expand)
             if (is-ignored $d) { return }
-            if not ("$d/flake.nix" | path exists) { return }
-            mkdir -p $"($env.HOME)/.cache/devshell-projects"
+            if not ($"($d)/flake.nix" | path exists) { return }
+            mkdir $"($env.HOME)/.cache/devshell-projects"
             let name = ($d | str replace --all '/' '_')
             ^nix build $"($d)#devShells.($system).default" \
               --extra-experimental-features 'nix-command flakes' \
               --profile $"($env.HOME)/.cache/devshell-projects/($name)"
           }
 
-          # --- entrypoints ----------------------------------------------------
-
-          def run-scan [] {
-            $env.ignore_list = $ignoreLiteral
-            let system = "$sys"
-            for root in ${lib.concatStringsSep "," cfg.roots} {
-              if not (path exists $root) { continue }
-              glob $"($root)/**/flake.nix" --depth 0
-                | where ($it | path type) == "file"
+          export def run-scan [] {
+            $env.ignore_list = ${ignoreLiteral}
+            let system = "${sys}"
+            for root in ${mkNuList cfg.roots} {
+              if not ($root | path exists) { continue }
+              glob $"($root)/**/flake.nix" -D
                 | each {|f| build-profile ($f | path dirname) $system }
             }
           }
 
-          def build-project [target: string] {
-            $env.ignore_list = $ignoreLiteral
-            let system = "$sys"
-            # target may be a file (flake.nix / flake.lock) or the project directory itself
-            let proj_dir =
-              if ("$target" | path type) == "file" { $target | path dirname }
-              else { $target }
-            build-profile $proj_dir $system
+          # reads the full path of the changed file from the watcher's exported
+          # `dir_file` env var; resolves to the project directory.
+          export def build-project [] {
+            $env.ignore_list = ${ignoreLiteral}
+            let system = "${sys}"
+            let target = $env.dir_file
+            if ($target == null) { return }
+            if (("$target" | path type) == "file") {
+              build-profile ($target | path dirname) $system
+            } else {
+              build-profile $target $system
+            }
           }
         '';
+
+      nuCmd = cmd: "${pkgs.nushell}/bin/nu -c 'use ${nuScript} *; ${cmd}'";
     in
+  mkIf config.my.fs-watchers.w.devshell 
     {
       services.fs-watcher = {
         enable = true;
@@ -102,8 +103,8 @@ in
             watchersFor = root: [
               {
                 recursive = true;
-                match.include = "^flake\\.(nix|lock)$";
-                command = "${pkgs.nu}/bin/nu -c 'use ${nuScript}; build-project $3'";
+                match.include = "^flake\\.\\(nix|lock\\)$";
+                command = nuCmd "build-project";
               }
             ];
           in
@@ -120,14 +121,14 @@ in
         wants = [ "network-online.target" ];
         path = with pkgs; [
           nix
-          nu
+          nushell
           findutils
           coreutils
         ];
         serviceConfig = {
           Type = "oneshot";
           User = config.services.syncthing.user or "hannses";
-          ExecStart = "${pkgs.nu}/bin/nu -c 'use ${nuScript}; run-scan'";
+          ExecStart = nuCmd "run-scan";
         };
       };
 
@@ -140,5 +141,4 @@ in
         };
       };
     };
-  };
 }
