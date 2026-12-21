@@ -1174,11 +1174,11 @@
         "papermod-theme": "papermod-theme"
       },
       "locked": {
-        "lastModified": 1794246028,
-        "narHash": "sha256-cCU7UdMCUlUQUlr9JQVj8xULq65Ti4IHpbVfm/i4ceM=",
+        "lastModified": 1797782432,
+        "narHash": "sha256-IdEWEbrRbQsrxTDaTOZBWLXFia+MhkXuCpWboQI9dJg=",
         "ref": "refs/heads/main",
-        "rev": "39de606e4cc2f93a1f78b5d1fb0e383f06fdec79",
-        "revCount": 140,
+        "rev": "343031e906903793aa8d073b257a49fc95d6bf15",
+        "revCount": 142,
         "type": "git",
         "url": "https://git.fsim-ev.de/FSIM/website.git"
       },
@@ -2010,6 +2010,27 @@
         "owner": "lordkekz",
         "repo": "nix-yazi-plugins",
         "type": "github"
+      }
+    },
+    "nixda": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_3"
+      },
+      "locked": {
+        "lastModified": 1796730859,
+        "narHash": "sha256-JeOAwNAP58HubcqSZZhVld6dTi4zfFStdgawJU0nRFQ=",
+        "ref": "refs/heads/feat/nixvuln-scanner-aggregation",
+        "rev": "ff3af2e732527a7913f8fd2d6993d4ff42952068",
+        "revCount": 51,
+        "type": "git",
+        "url": "https://git.hannses.de/borbitter/nixda.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.hannses.de/borbitter/nixda.git"
       }
     },
     "nixlib": {
@@ -2861,6 +2882,7 @@
         "nix-topology": "nix-topology",
         "nix-update-inputs": "nix-update-inputs",
         "nix-yazi-plugins": "nix-yazi-plugins",
+        "nixda": "nixda",
         "nixos-dns": "nixos-dns",
         "nixos-generators": "nixos-generators",
         "nixos-hardware": "nixos-hardware",
@@ -2873,7 +2895,7 @@
         "nuscht-search": "nuscht-search",
         "pinentry-keepassxc": "pinentry-keepassxc",
         "rot": "rot",
-        "rust-overlay": "rust-overlay_3",
+        "rust-overlay": "rust-overlay_4",
         "sasm": "sasm",
         "savepoint": "savepoint",
         "schema-jq": "schema-jq",
@@ -2978,6 +3000,27 @@
     "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
+          "nixda",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795082704,
+        "narHash": "sha256-YK+6Nl8oR2Fhh3YO3DhBNCN7TmIGWw3tLhk25kfiWw4=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "85d4adbbd952fcaf89fed3cb4ba540a4770d6e64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_4": {
+      "inputs": {
+        "nixpkgs": [
           "nixpkgs"
         ]
       },
@@ -2995,7 +3038,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_4": {
+    "rust-overlay_5": {
       "inputs": {
         "nixpkgs": "nixpkgs_13"
       },
@@ -3013,7 +3056,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_5": {
+    "rust-overlay_6": {
       "inputs": {
         "nixpkgs": [
           "waybar-taskwarrior",
@@ -3034,7 +3077,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_6": {
+    "rust-overlay_7": {
       "inputs": {
         "nixpkgs": "nixpkgs_19"
       },
@@ -3199,7 +3242,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_4",
+        "rust-overlay": "rust-overlay_5",
         "treefmt-nix": "treefmt-nix_3"
       },
       "locked": {
@@ -3822,15 +3865,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1789829755,
-        "narHash": "sha256-BuPPQMFrQ1hNYZXKEauQXCecz1IqkeN7XxSdR2m3mN0=",
+        "lastModified": 1796691027,
+        "narHash": "sha256-BB8w9g0t83R6FtCZkx7cNSWz2g0aoY3dLKn0DQZDu5M=",
         "owner": "haennes",
         "repo": "watcher.nix",
-        "rev": "5d8ce507a8a5b6142c37c503ef41391939ef1e3a",
+        "rev": "4f116f71e24b60308b7c0891a87c518deb777dcb",
         "type": "github"
       },
       "original": {
         "owner": "haennes",
+        "ref": "fix-without-make",
         "repo": "watcher.nix",
         "type": "github"
       }
@@ -3840,7 +3884,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_5"
+        "rust-overlay": "rust-overlay_6"
       },
       "locked": {
         "lastModified": 1766123624,
@@ -3862,7 +3906,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_6"
+        "rust-overlay": "rust-overlay_7"
       },
       "locked": {
         "lastModified": 1785094393,

@@ -329,6 +329,9 @@ rec {
       url = "github:Dman95/SASM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixda = {
+      url = "git+https://git.hannses.de/borbitter/nixda.git";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

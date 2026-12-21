@@ -16,7 +16,7 @@ let
 in
 {
 
-  imports = all_modules;
+  imports = all_modules ++ [inputs.nixda.nixosModules.default ./nixda.nix];
 
   is_server = true;
   is_client = false;
