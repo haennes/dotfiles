@@ -83,9 +83,9 @@ in
         (build-scope inputs.signal-whisper.nixosModules.default "signal-whisper"
           "https://github.com/haennes/signal-whisper/tree/master/"
         )
-        (build-scope inputs.nix-yazi-plugins.legacyPackages.x86_64-linux.homeManagerModules.default "nix-yazi-plugins"
-          "https://github.com/lordkekz/nix-yazi-plugins/tree/master/"
-        )
+        # (build-scope inputs.nix-yazi-plugins.legacyPackages.x86_64-linux.homeManagerModules.default "nix-yazi-plugins"
+        #   "https://github.com/lordkekz/nix-yazi-plugins/tree/master/"
+        # )
         (build-scope inputs.fs-bookmarks.nixosModules.default "fs-bookmarks.nix"
           "https://github.com/haennes/fs-bookmarks.nix/tree/master/"
         )
