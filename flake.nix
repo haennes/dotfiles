@@ -329,8 +329,6 @@ rec {
       url = "github:Dman95/SASM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    fsimwebsite = {
-      url = "git+https://git.fsim-ev.de/FSIM/website.git";
     };
   };
 

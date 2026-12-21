@@ -163,13 +163,6 @@ in
         };
       };
 
-      virtualHosts."fsim-ev.de" = {
-        forceSSL = true;
-        enableACME = true;
-        serverAliases = ["www.fsim-ev.de"];
-        locations."/".root = inputs.fsimwebsite.packages.x86_64-linux.default;
-        locations."/lernmaterial".return = "301 https://cloud.fsim-ev.de";
-      };
     };
   }
   (create_simple_proxy_with_domain {
