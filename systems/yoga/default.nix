@@ -33,6 +33,11 @@
   my.nix.monitored.enable = false;
 
   my.desktop.monitors.builtin = "eDP-1";
+
+  # eDP panel PSR triggers DMCUB hangs ("DMCUB error" + "flip_done timed out"),
+  # freezing the display (seen 2026-12-17 and 2026-12-21). 0x10 = DC_DISABLE_PSR.
+  # Panel replay isn't supported by this panel, so no need for 0x400.
+  boot.kernelParams = [ "amdgpu.dcdebugmask=0x10" ];
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
