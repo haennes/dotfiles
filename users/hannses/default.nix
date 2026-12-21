@@ -23,7 +23,6 @@
   my.utils.nix.nix-search.enable = false;
 
   home.packages = with pkgs; [
-    bambu-studio
     comma
     # signal-whisper-large-v3-q5_0
     vim

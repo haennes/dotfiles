@@ -10,6 +10,8 @@ in
     ./openscad.nix
     ./freecad.nix
     ./prusa-slicer.nix
+    ./orca-slicer.nix
+    ./bambu-studio.nix
     ./kicad.nix
   ];
 }
