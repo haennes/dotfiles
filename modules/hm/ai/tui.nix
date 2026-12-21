@@ -26,6 +26,7 @@ let
       "- never use git directly unless strictly necessary"
       "- in bash commands never use shell variables or `cd`; write out full absolute paths so the command can be approved once"
       "- run heavy builds / nixos vm tests on the remote builder (like ~/.dotfiles/rebuild_remote.nu: `nix flake archive --to ssh-ng://m_deus`, then `ssh m_deus_noports` + nix build), not locally"
+      "- long remote builds must survive a dropped ssh session: start them detached (`ssh m_deus_noports 'setsid nohup sh -c \"nix build ... -L --no-link > /tmp/<name>.log 2>&1; echo \\$? > /tmp/<name>.exit\" < /dev/null > /dev/null 2>&1 &'`), poll for the remote exit file, then copy the log to ./.logs. if a build exits 0 with an empty log the result was already in the store (e.g. finished after the ssh drop): get its log with `nix log <installable>` on the remote"
       "- `nix` is a shell function in the agent shell that drops arguments after `nix develop -c <cmd>`; use `command nix develop -c ...` instead"
       "- Commands that always pass (no confirmation needed):"
       (map (n: "  - ${n}") allowedBashCommands)
