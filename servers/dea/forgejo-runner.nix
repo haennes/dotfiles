@@ -35,22 +35,20 @@
       config.age.secrets."forgejo-runner/vertumnus/token".path;
     # Defaults (bash, coreutils, curl, gawk, gnused, nodejs, wget) plus what the
     # nixvuln workflows need on the host. gitMinimal is always included.
-    hostPackages = with pkgs; [
-      bash
-      coreutils
-      curl
-      gawk
-      gnused
-      nodejs
-      wget
-      config.nix.package
-      gnupg
-      # `nixvuln ci` / `nixvuln whitelist-request` in the repos' workflows, plus
-      # the scanners they run (sbomnix needs nix, vulnxscan runs vulnix/grype).
-      config.services.nixvuln.package
-      sbomnix
-      vulnix
-      grype
-    ];
+    hostPackages =
+      (with pkgs; [
+        bash
+        coreutils
+        curl
+        gawk
+        gnused
+        nodejs
+        wget
+        gnupg
+        # `nixvuln ci` / `nixvuln whitelist-request` in the repos' workflows.
+        config.services.nixvuln.package
+      ])
+      # the same scanner tools as the scheduled service (sbomnix, vulnix, grype, nix)
+      ++ config.services.nixvuln.scannerPackages;
   };
 }

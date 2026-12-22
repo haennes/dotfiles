@@ -3,16 +3,15 @@
     "nixvuln/home/bottoken".file = ../../secrets/nixvuln/home/bottoken.age;
     "nixvuln/home/gpgkey".file = ../../secrets/nixvuln/home/gpgkey.age;
   };
-  # sbomnix calls `nix` (path-info, nix-store); vulnxscan also runs vulnix and
-  # grype. The module only puts git and gnupg on the service PATH.
-  systemd.services.nixvuln.path = [
-    pkgs.sbomnix
-    pkgs.vulnix
-    pkgs.grype
-    config.nix.package
-  ];
+  # dea restricts the nix daemon (allowed-users, set by nix-serve). The scans
+  # evaluate and realise flakes through it: the module allows its own service
+  # user (allowNixDaemon); the Forgejo runner's jobs need theirs too.
+  nix.settings.allowed-users = [ "forgejo-runner-vertumnus" ];
    services.nixvuln = {
             enable = true;
+            # scanner tools on the service PATH come from the module's default
+            # `scannerPackages` (sbomnix, vulnix, grype, nix).
+            allowNixDaemon = true;
             schedule = "daily";
             tokenFiles = {
               home = config.age.secrets."nixvuln/home/bottoken".path;   # from your secret manager
