@@ -14,7 +14,6 @@
     # keep-sorted end
   ];
   boot.tmp.cleanOnBoot = true;
-  zramSwap.enable = true;
   services.graphical-desktop.enable = false;
   my.hardware.fwupd.enable = false;
   my.utils.backup.enable = false;

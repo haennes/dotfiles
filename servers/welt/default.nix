@@ -17,7 +17,6 @@
     #grub.forceInstall = true;
   };
   boot.tmp.cleanOnBoot = true;
-  zramSwap.enable = true;
 
   networking.hostName = "welt";
   networking.domain = "hannses.de";

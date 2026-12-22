@@ -10,6 +10,7 @@
     ./greeter.nix
     ./age.nix
     ./tmp.nix
+    ./zram.nix
     ./state-version.nix
     ./graphics.nix
     ./i18n.nix
