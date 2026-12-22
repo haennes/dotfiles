@@ -58,7 +58,7 @@ in
   services.nextcloud = {
     enable = true;
     hostName = "cloud.hannses.de";
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud35;
     https = true;
     configureRedis = true;
     home = NCdataDir;
