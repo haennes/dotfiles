@@ -13,19 +13,21 @@
 #      secrets/forgejo-runner/vertumnus/token.age.
 { config, pkgs, ... }:
 {
+  # Runs on dea (nix daemon, writable store); Forgejo itself is on the vertumnus
+  # microVM, reached over its public URL.
   age.secrets."forgejo-runner/vertumnus/token".file =
-    ../../../secrets/forgejo-runner/vertumnus/token.age;
+    ../../secrets/forgejo-runner/vertumnus/token.age;
 
   services.forgejo-runner.instances.vertumnus = {
     enable = true;
     settings = {
       runner = {
         labels = [ "self-hosted:host" ];
-        # One job at a time: scans are memory-hungry on this small microVM.
+        # One job at a time: a scan evaluates nixpkgs.
         capacity = 1;
       };
       server.connections.default = {
-        url = config.services.forgejo.settings.server.ROOT_URL;
+        url = "https://git.hannses.de/";
         uuid = "ef7b144e-3344-4c36-9eb7-0a250c9db77b";
       };
     };
@@ -43,6 +45,12 @@
       wget
       config.nix.package
       gnupg
+      # `nixvuln ci` / `nixvuln whitelist-request` in the repos' workflows, plus
+      # the scanners they run (sbomnix needs nix, vulnxscan runs vulnix/grype).
+      config.services.nixvuln.package
+      sbomnix
+      vulnix
+      grype
     ];
   };
 }

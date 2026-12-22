@@ -1,8 +1,16 @@
 {config, lib, pkgs, ...}: {
   age.secrets = {
-    "nixvuln/home/bottoken".file = ../../../secrets/nixvuln/home/bottoken.age;
-    "nixvuln/home/gpgkey".file = ../../../secrets/nixvuln/home/gpgkey.age;
+    "nixvuln/home/bottoken".file = ../../secrets/nixvuln/home/bottoken.age;
+    "nixvuln/home/gpgkey".file = ../../secrets/nixvuln/home/gpgkey.age;
   };
+  # sbomnix calls `nix` (path-info, nix-store); vulnxscan also runs vulnix and
+  # grype. The module only puts git and gnupg on the service PATH.
+  systemd.services.nixvuln.path = [
+    pkgs.sbomnix
+    pkgs.vulnix
+    pkgs.grype
+    config.nix.package
+  ];
    services.nixvuln = {
             enable = true;
             schedule = "daily";
@@ -35,7 +43,7 @@
                 };
               };
               # A deliberately tiny scan target (~10 store paths, 34 MiB) so the
-              # scan stays cheap on this small microVM.
+              # scan stays cheap.
               repos = [
                 {
                   instance = "home";

@@ -17,10 +17,13 @@ in
     ./hydra.nix
     ./ipfs.nix
     ./nextcloud.nix
+    ./forgejo-runner.nix
+    ./nixvuln.nix
     ./optionsearch.nix
     ./taskchampion.nix
     ./vms.nix
     ./zfs.nix
+    inputs.nixda.nixosModules.default
     inputs.signal-whisper.nixosModules.default
     # keep-sorted end
   ];
