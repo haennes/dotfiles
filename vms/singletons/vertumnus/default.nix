@@ -16,7 +16,7 @@ let
 in
 {
 
-  imports = all_modules ++ [inputs.nixda.nixosModules.default ./nixda.nix];
+  imports = all_modules ++ [inputs.nixda.nixosModules.default ./nixda.nix ./forgejo-runner.nix];
 
   is_server = true;
   is_client = false;

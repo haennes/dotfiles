@@ -14,8 +14,9 @@
             };
             settings = {
               scanner = {
-                vulnxscan_bin = lib.getExe pkgs.vulnix;
-                sbomnix_bin = lib.getExe pkgs.sbomnix;
+                # vulnxscan ships in sbomnix (it runs vulnix, grype and OSV itself).
+                vulnxscan_bin = lib.getExe' pkgs.sbomnix "vulnxscan";
+                sbomnix_bin = lib.getExe' pkgs.sbomnix "sbomnix";
                 require_cpe_dictionary = true;
                 include_buildtime = false;
                 extra_args = [ ];
@@ -33,13 +34,15 @@
                   signing_key_fingerprint = "C9424BB3835EBCAE6DDD6D48FC47C0F405D7345F";
                 };
               };
+              # A deliberately tiny scan target (~10 store paths, 34 MiB) so the
+              # scan stays cheap on this small microVM.
               repos = [
                 {
                   instance = "home";
                   owner = "borbitter";
-                  name = "mkhh-website";
+                  name = "nixvuln-demo";
                   targets = [
-                    { name = "app"; ref = ".#"; }
+                    { name = "demo"; ref = ".#"; }
                   ];
                 }
               ];
