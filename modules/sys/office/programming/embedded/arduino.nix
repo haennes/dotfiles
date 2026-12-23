@@ -18,7 +18,6 @@ in
       arduino
       arduino-ota
     ];
-    nixpkgs.config.segger-jlink.acceptLicense = true;
 
     users.users.hannses.extraGroups = [
       "dialout"

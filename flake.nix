@@ -509,6 +509,7 @@ rec {
                 "canon-cups-ufr2"
                 "segger-jlink"
               ];
+            segger-jlink.acceptLicense = true;
           };
           overlaysBuilder = channels: [
             (final: prev: { inherit (channels.nixpkgs-stable) freecad; })
