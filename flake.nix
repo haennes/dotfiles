@@ -210,6 +210,13 @@ rec {
       url = "github:haennes/waybar-taskwarrior.rs/formatting-rewrite";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    waybar-nix = {
+      url = "git+ssh://forgejo@git.hannses.de/borbitter/waybar.nix.git";
+      # url = "git+file:///home/hannses/programming/nix/waybar.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.waybar-taskwarrior.follows = "waybar-taskwarrior";
+      inputs.rot.follows = "rot";
+    };
 
     signal-whisper = {
       # url = "git+file:///home/hannses/programming/nix/signal-whisper";

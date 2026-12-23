@@ -1969,6 +1969,27 @@
         "type": "github"
       }
     },
+    "nix-wrapper-modules": {
+      "inputs": {
+        "nixpkgs": [
+          "waybar-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797338853,
+        "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
+        "owner": "nix-community",
+        "repo": "nix-wrapper-modules",
+        "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nix-wrapper-modules",
+        "type": "github"
+      }
+    },
     "nix-yazi-plugins": {
       "inputs": {
         "flake-utils": "flake-utils_8",
@@ -2856,6 +2877,7 @@
         "typ2anki": "typ2anki",
         "vicinae-extensions": "vicinae-extensions",
         "watcher": "watcher",
+        "waybar-nix": "waybar-nix",
         "waybar-taskwarrior": "waybar-taskwarrior",
         "wg-friendly-peer-names": "wg-friendly-peer-names",
         "wireguard-wrapper": "wireguard-wrapper"
@@ -3824,6 +3846,33 @@
         "owner": "haennes",
         "repo": "watcher.nix",
         "type": "github"
+      }
+    },
+    "waybar-nix": {
+      "inputs": {
+        "nix-wrapper-modules": "nix-wrapper-modules",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rot": [
+          "rot"
+        ],
+        "waybar-taskwarrior": [
+          "waybar-taskwarrior"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798053198,
+        "narHash": "sha256-EddLH1OjSoX1YyYyauBbX6RsIbPxQM6N73ClpYD3N4s=",
+        "ref": "refs/heads/main",
+        "rev": "e829263fd52c8c257498296a2c13d00ab09eedf1",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://forgejo@git.hannses.de/borbitter/waybar.nix.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://forgejo@git.hannses.de/borbitter/waybar.nix.git"
       }
     },
     "waybar-taskwarrior": {
