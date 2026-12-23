@@ -2001,11 +2001,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797935293,
-        "narHash": "sha256-1FHKGvADnWjSjpiSntKsPex80vHAj/SPbskEMnXg47o=",
+        "lastModified": 1798022733,
+        "narHash": "sha256-GHIzATFSaTLb1jjHAiW+32uLmi+3w8LxXPFQ5Sn6c4s=",
         "ref": "refs/heads/feat/nixvuln-scanner-aggregation",
-        "rev": "f230685b9c685dd8dd6ff32380a75965fc0a7d35",
-        "revCount": 81,
+        "rev": "8cc6121d340a29de3a381978c92d34c49629ebb7",
+        "revCount": 87,
         "type": "git",
         "url": "https://git.hannses.de/borbitter/nixda.git"
       },
