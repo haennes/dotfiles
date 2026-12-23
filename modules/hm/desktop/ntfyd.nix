@@ -52,6 +52,18 @@ in
           frame_color = "#ff0000"; # TODO theme
           timeout = 10;
         };
+        # Low and critical battery warnings (from powerntfy.nix / bato) still show
+        # while dunst is paused (muted). Charging and full stay muted.
+        battery_low = {
+          summary = "Battery";
+          body = "Low";
+          override_pause_level = 30;
+        };
+        battery_critical = {
+          summary = "Battery";
+          body = "Critical!";
+          override_pause_level = 30;
+        };
       };
     };
   };
