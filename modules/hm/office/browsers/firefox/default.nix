@@ -3,6 +3,7 @@
   pkgs,
   inputs,
   config,
+  scripts,
   ...
 }@hm_inputs:
 let
@@ -53,6 +54,17 @@ in
           id = 1;
         };
       };
+    };
+    # opens links on the current workspace; see scripts/src_nu/firefox-current-workspace.nix
+    xdg.desktopEntries.firefox-current-workspace = {
+      name = "Firefox (current workspace)";
+      exec = "${scripts.firefox-current-workspace} %U";
+      mimeType = [
+        "text/html"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+      ];
+      noDisplay = true;
     };
     my.office.browsers.specialWorkspace.autostart.autostart = (
       mkIf config.my.office.browsers.firefox.autostart.enable [ config.programs.firefox.package ]

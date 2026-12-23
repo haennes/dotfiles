@@ -64,8 +64,8 @@ in
           "video/ogg" = [ "${globals.video}.desktop" ];
           "video/webm" = [ "${globals.video}.desktop" ];
           "video/x-msvideo" = [ "${globals.video}.desktop" ];
-          "x-scheme-handler/http" = "firefox.desktop";
-          "x-scheme-handler/https" = "firefox.desktop";
+          "x-scheme-handler/http" = "firefox-current-workspace.desktop";
+          "x-scheme-handler/https" = "firefox-current-workspace.desktop";
           "x-scheme-handler/sgnl" = "signal-desktop.desktop";
           "x-scheme-handler/signalcaptcha" = "signal-desktop.desktop";
           #TODO
