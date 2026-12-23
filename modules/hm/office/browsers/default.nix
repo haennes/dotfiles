@@ -128,5 +128,6 @@ in
   };
   imports = [
     ./firefox
+    ./captive.nix
   ];
 }
