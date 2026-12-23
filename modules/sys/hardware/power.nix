@@ -17,8 +17,9 @@ in
         capacity=$(cat /sys/class/power_supply/BAT0/capacity)
         status=$(cat /sys/class/power_supply/BAT0/status)
 
-        if [ "$status" = "Discharging" ] && [ "$capacity" -le 3 ]; then
-          systemctl hybrid-sleep
+        if [ "$status" = "Discharging" ] && [ "$capacity" -le 2 ]; then
+          # --ignore-inhibitors: suspend even if applications hold a sleep inhibitor
+          systemctl --ignore-inhibitors hybrid-sleep
         fi
       '';
     };
