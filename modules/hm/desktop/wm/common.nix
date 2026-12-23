@@ -124,6 +124,7 @@ in
       "mod+Return" = actions.exec globals.term;
       "Ctrl+space" = actions.exec scripts.selector;
       "mod+v" = actions.exec scripts.clipboard;
+      "mod+b" = actions.exec scripts.firefox-current-workspace;
 
       # kill window / exit
       "mod+Q" = actions.kill;
