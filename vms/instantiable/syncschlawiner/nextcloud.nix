@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   pkgs,
   config,
   lib,
@@ -8,7 +9,7 @@ with lib;
 {
 
   age.secrets.nextcloud_adminpass = {
-    file = ../../../secrets/nextcloud/adminpass.age;
+    file = (dotfilesRoot + "/secrets/nextcloud/adminpass.age");
     owner = "nextcloud";
     group = "nextcloud";
   };

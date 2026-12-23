@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   ...
@@ -6,8 +7,8 @@
 let
   inherit (lib) mkEnableOption mkIf;
   hports = config.ports.ports.curr_ports;
-  nc_key = import ../../../secrets/not_so_secret/nc_password.nix;
-  link = import ../../../secrets/not_so_secret/tt_link.nix;
+  nc_key = import (dotfilesRoot + "/secrets/not_so_secret/nc_password.nix");
+  link = import (dotfilesRoot + "/secrets/not_so_secret/tt_link.nix");
   cfg = config.services.homepage-dashboard;
   auto_columns =
     name:

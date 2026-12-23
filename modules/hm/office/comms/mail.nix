@@ -1,4 +1,4 @@
-{ lib, config, ... }@inputs:
+{ lib, config, dotfilesRoot, ... }@inputs:
 let
   inherit (lib.attrsets) mapAttrs removeAttrs;
   inherit (lib)
@@ -13,7 +13,7 @@ let
     thunderbird.enable = true;
     thunderbird.profiles = [ mainProfile ];
   };
-  rawMailboxes = import ../../secrets/not_so_secret/mail.nix inputs;
+  rawMailboxes = import (dotfilesRoot + "/secrets/not_so_secret/mail.nix") inputs;
   mailboxesWithThunderbird = mapAttrs (
     n: v: (removeAttrs v [ "ldap_domain" ]) // enableThunderbirdForMailbox
   ) rawMailboxes;

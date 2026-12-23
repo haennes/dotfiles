@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   pkgs,
@@ -7,7 +8,7 @@
 {
   age.secrets = {
     gitlab-runner-token-file = {
-      file = ../../../secrets/gitlabrunners/pales_1/token.age;
+      file = (dotfilesRoot + "/secrets/gitlabrunners/pales_1/token.age");
     };
   };
 

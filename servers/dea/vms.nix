@@ -1,4 +1,4 @@
-{ specialArgs, lib, ... }:
+{ dotfilesRoot, specialArgs, lib, ... }:
 let
   hostnames = [
     # keep-sorted start sticky_comments=no block=yes
@@ -25,17 +25,17 @@ in
       {
         age.secrets."sshkeys/${hostname}/age_key" = {
           path = "/persistant/microvms/${hostname}/age_key";
-          file = ../../secrets/sshkeys/${hostname}/age_key.age;
+          file = (dotfilesRoot + "/secrets/sshkeys/${hostname}/age_key.age");
           symlink = false;
         };
         age.secrets."sshkeys/${hostname}/ssh_host_ed25519_key" = {
           path = "/persistant/microvms/${hostname}/ssh/ssh_host_ed25519_key";
-          file = ../../secrets/sshkeys/${hostname}/ssh_host_ed25519_key.age;
+          file = (dotfilesRoot + "/secrets/sshkeys/${hostname}/ssh_host_ed25519_key.age");
           symlink = false;
         };
         age.secrets."sshkeys/${hostname}/ssh_host_rsa_key" = {
           path = "/persistant/microvms/${hostname}/ssh/ssh_host_rsa_key";
-          file = ../../secrets/sshkeys/${hostname}/ssh_host_rsa_key.age;
+          file = (dotfilesRoot + "/secrets/sshkeys/${hostname}/ssh_host_rsa_key.age");
           symlink = false;
         };
       }
@@ -44,59 +44,59 @@ in
   microvm.vms = {
     tabula_1 = {
       inherit specialArgs;
-      config = ../../vms/instances/tabula_1.nix;
+      config = (dotfilesRoot + "/vms/instances/tabula_1.nix");
       pkgs = null;
     };
 
     minerva = {
       inherit specialArgs;
-      config = ../../vms/singletons/minerva;
+      config = (dotfilesRoot + "/vms/singletons/minerva");
       pkgs = null;
     };
 
     vertumnus = {
       inherit specialArgs;
-      config = ../../vms/singletons/vertumnus;
+      config = (dotfilesRoot + "/vms/singletons/vertumnus");
       pkgs = null;
     };
     proserpina_1 = {
       inherit specialArgs;
-      config = ../../vms/instances/proserpina_1.nix;
+      config = (dotfilesRoot + "/vms/instances/proserpina_1.nix");
       pkgs = null;
     };
     historia = {
       inherit specialArgs;
-      config = ../../vms/singletons/historia;
+      config = (dotfilesRoot + "/vms/singletons/historia");
       pkgs = null;
     };
 
     # mkhh = {
     #   inherit specialArgs;
-    #   config = ../../vms/singletons/mkhh;
+    #   config = (dotfilesRoot + "/vms/singletons/mkhh");
     #   pkgs = null;
     # };
 
     fons = {
       inherit specialArgs;
-      config = ../../vms/singletons/fons;
+      config = (dotfilesRoot + "/vms/singletons/fons");
       pkgs = null;
     };
     pales_1 = {
       inherit specialArgs;
-      config = ../../vms/instances/pales_1.nix;
+      config = (dotfilesRoot + "/vms/instances/pales_1.nix");
       pkgs = null;
     };
     terminus = {
       inherit specialArgs;
-      config = ../../vms/singletons/terminus;
+      config = (dotfilesRoot + "/vms/singletons/terminus");
     };
     janus_1 = {
       inherit specialArgs;
-      config = ../../vms/instances/janus_1.nix;
+      config = (dotfilesRoot + "/vms/instances/janus_1.nix");
     };
     hesperos_1 = {
       inherit specialArgs;
-      config = ../../vms/instances/hesperos_1.nix;
+      config = (dotfilesRoot + "/vms/instances/hesperos_1.nix");
       pkgs = null;
     };
   };

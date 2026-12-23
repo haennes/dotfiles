@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   ...
@@ -24,7 +25,7 @@ in
       privateKeyFile = config.age.secrets."rot-ssh.age".path;
     };
     age.secrets."rot-ssh.age" = {
-     file = ../../../secrets/rot-ssh.age;
+     file = (dotfilesRoot + "/secrets/rot-ssh.age");
      owner = config.services.rotcheck.userName;
     };
     services.rotcheckClient = mkIf config.my.monitoring.rot.enableClient {

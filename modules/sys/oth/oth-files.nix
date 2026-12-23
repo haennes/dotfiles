@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   pkgs,
@@ -13,7 +14,7 @@ in
   };
   config = mkIf config.my.oth.files.enable {
     environment.systemPackages = [
-      (import ../../../secrets/not_so_secret/mount_cmd_string.nix { inherit pkgs; })
+      (import (dotfilesRoot + "/secrets/not_so_secret/mount_cmd_string.nix") { inherit pkgs; })
     ];
   };
 }

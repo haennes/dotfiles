@@ -11,12 +11,12 @@
 #   2. Put the UUID below (not secret).
 #   3. Encrypt the token (just the token, nothing else) as
 #      secrets/forgejo-runner/vertumnus/token.age.
-{ config, pkgs, ... }:
+{ dotfilesRoot, config, pkgs, ... }:
 {
   # Runs on dea (nix daemon, writable store); Forgejo itself is on the vertumnus
   # microVM, reached over its public URL.
   age.secrets."forgejo-runner/vertumnus/token".file =
-    ../../secrets/forgejo-runner/vertumnus/token.age;
+    (dotfilesRoot + "/secrets/forgejo-runner/vertumnus/token.age");
 
   services.forgejo-runner.instances.vertumnus = {
     enable = true;

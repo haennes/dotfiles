@@ -1,5 +1,6 @@
 hostname:
 {
+  dotfilesRoot,
   config,
   lib,
   inputs,
@@ -77,7 +78,7 @@ in
         // v
       )
       {
-        hausPasswortFile.file = ../../../secrets/gesw/hausPasswortFile.age;
-        sessionSecretFile.file = ../../../secrets/gesw/sessionSecretFile.age;
+        hausPasswortFile.file = (dotfilesRoot + "/secrets/gesw/hausPasswortFile.age");
+        sessionSecretFile.file = (dotfilesRoot + "/secrets/gesw/sessionSecretFile.age");
       };
 }

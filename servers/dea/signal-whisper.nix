@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   pkgs,
   ...
@@ -8,18 +9,18 @@ let
 in
 {
   age.secrets."signal-whisper/accounts.json" = {
-    file = ../../secrets/signal-whisper/accounts.json.age;
+    file = (dotfilesRoot + "/secrets/signal-whisper/accounts.json.age");
   };
   age.secrets."signal-whisper/account.db" = {
-    file = ../../secrets/signal-whisper/account.db.age;
+    file = (dotfilesRoot + "/secrets/signal-whisper/account.db.age");
     owner = config.services.signal-whisper.user;
     group = config.services.signal-whisper.user;
   };
   age.secrets."signal-whisper/config.json" = {
-    file = ../../secrets/signal-whisper/config.json.age;
+    file = (dotfilesRoot + "/secrets/signal-whisper/config.json.age");
   };
   age.secrets."signal-whisper/account" = {
-    file = ../../secrets/signal-whisper/account.age;
+    file = (dotfilesRoot + "/secrets/signal-whisper/account.age");
   };
 
   services.signal-whisper = {

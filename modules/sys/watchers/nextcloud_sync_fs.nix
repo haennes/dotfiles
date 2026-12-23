@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   pkgs,
   lib,
@@ -6,7 +7,7 @@
 }:
 let
   user = config.services.syncthing.user;
-  username = ((import ../../../secrets/not_so_secret/oth.nix).rzKennung);
+  username = ((import (dotfilesRoot + "/secrets/not_so_secret/oth.nix")).rzKennung);
   inherit (lib) mkEnableOption;
 in
 {
@@ -19,7 +20,7 @@ in
 
     age.secrets."oth/rz.age" = {
       owner = user;
-      file = ../../../secrets/oth/rz.age;
+      file = (dotfilesRoot + "/secrets/oth/rz.age");
     };
     services.fs-watcher = {
       enable = true;

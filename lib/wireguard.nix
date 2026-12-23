@@ -1,4 +1,4 @@
-{ ... }:
+{ dotfilesRoot, ... }:
 {
   ageWireguardPrivDef =
     {
@@ -9,7 +9,7 @@
     {
 
       secrets.${"wireguard_${hostname}_${interface}_private"} = {
-        file = ../${"secrets/wireguard/${hostname}/${interface}/priv.age"};
+        file = dotfilesRoot + "/secrets/wireguard/${hostname}/${interface}/priv.age";
         owner = "root";
         group = "root";
       };
@@ -22,7 +22,7 @@
       ...
     }:
     {
-      key = (import ../${"${base_folder}/${hostname}/${interface}/pub.nix"}).key;
+      key = (import (dotfilesRoot + "/${base_folder}/${hostname}/${interface}/pub.nix")).key;
     };
 
 }

@@ -1,8 +1,8 @@
-{ config, lib, ... }:
+{ dotfilesRoot, config, lib, ... }:
 {
   imports = [
     # keep-sorted start sticky_comments=no block=yes
-    ../../../modules/sys
+    (dotfilesRoot + "/modules/sys")
     ./ipfs.nix
     ./nextcloud.nix
     # keep-sorted end

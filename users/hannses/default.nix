@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   pkgs,
   inputs,
@@ -9,7 +10,7 @@
   imports = [
     # keep-sorted start sticky_comments=no block=yes
     #update broke ./vimiv.nix # images
-    ../../modules/hm/default.nix
+    (dotfilesRoot + "/modules/hm/default.nix")
     ./bookmarks.nix
     ./gnome_config.nix
     # keep-sorted end

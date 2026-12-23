@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, dotfilesRoot, ... }:
 lib.makeExtensible (
   self:
   let
@@ -6,7 +6,7 @@ lib.makeExtensible (
       file:
       import file {
         my = self;
-        inherit lib;
+        inherit lib dotfilesRoot;
       };
   in
   {

@@ -1,6 +1,6 @@
-{ ... }:
+{ dotfilesRoot, ... }:
 {
-  imports = [ ../../../modules/sys ];
+  imports = [ (dotfilesRoot + "/modules/sys") ];
 
   is_server = true;
   is_client = false;

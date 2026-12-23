@@ -1,8 +1,8 @@
-{ ... }:
+{ dotfilesRoot, ... }:
 {
   ageObtainUserPassword = username: {
     age.secrets.${username} = {
-      file = ../secrets/user_passwords/${username}.age;
+      file = (dotfilesRoot + "/secrets/user_passwords/${username}.age");
       owner = "root";
       group = "root";
     };

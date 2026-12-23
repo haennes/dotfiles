@@ -1,5 +1,6 @@
 hostname:
 {
+  dotfilesRoot,
   config,
   pkgs,
   lib,
@@ -33,7 +34,7 @@ hostname:
   services.wireguard-wrapper.enable = true;
 
   age.secrets."openfortivpn.age" = {
-    file = ../../../secrets/openfortivpn.age;
+    file = (dotfilesRoot + "/secrets/openfortivpn.age");
     owner = "root";
     group = "root";
   };

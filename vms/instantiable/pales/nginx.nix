@@ -1,4 +1,4 @@
-{ config, ... }:
+{ dotfilesRoot, config, ... }:
 let
   filesDir = "/persist/files";
   filesUser = config.services.nginx.user;
@@ -32,7 +32,7 @@ in
 
   age.secrets."vsftpd/${hostname}" = {
     owner = "vsftpd";
-    file = ../../../secrets/vsftpd/${hostname}/cert.age;
+    file = (dotfilesRoot + "/secrets/vsftpd/${hostname}/cert.age");
   };
 
   users.users.nginx = {
@@ -40,7 +40,7 @@ in
     hashedPasswordFile = config.age.secrets."user_passwords/nginx.age".path;
   };
 
-  age.secrets."user_passwords/nginx.age".file = ../../../secrets/vsftpd/${hostname}/cert.age;
+  age.secrets."user_passwords/nginx.age".file = (dotfilesRoot + "/secrets/vsftpd/${hostname}/cert.age");
 
   systemd.tmpfiles.rules = [ "d ${filesDir} 2770 vsftpd vsftpd - -" ];
   networking.firewall = {

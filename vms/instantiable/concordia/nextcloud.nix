@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   pkgs,
   config,
   lib,
@@ -16,7 +17,7 @@ in
 
   age.secrets = {
     nextcloud_adminpass = {
-      file = ../../../secrets/nextcloud/adminpass.age;
+      file = (dotfilesRoot + "/secrets/nextcloud/adminpass.age");
       inherit group owner;
     };
   };

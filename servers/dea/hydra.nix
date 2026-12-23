@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   lib,
   pkgs,
@@ -8,7 +9,7 @@ let
   port = config.ports.ports.curr_ports.hydra;
 in
 {
-  age.secrets."hydra/users/hannses.age".file = ../../secrets/hydra/users/hannses.age;
+  age.secrets."hydra/users/hannses.age".file = (dotfilesRoot + "/secrets/hydra/users/hannses.age");
   networking.firewall.interfaces.wg0.allowedTCPPorts = [ port ];
   services.hydra = rec {
     enable = true;

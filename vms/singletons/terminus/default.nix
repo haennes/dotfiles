@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   inputs,
   pkgs,
   lib,
@@ -32,7 +33,7 @@ in
 
   services.wireguard-wrapper.enable = true;
   age.secrets.radicale_pw = {
-    file = ../../../secrets/radicale/passwords.age;
+    file = (dotfilesRoot + "/secrets/radicale/passwords.age");
     group = "radicale";
     owner = "radicale";
   };

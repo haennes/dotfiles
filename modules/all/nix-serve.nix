@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   pkgs,
@@ -18,7 +19,7 @@ in
     };
     users.groups.nix-serve = { };
     age.secrets."nix-serve/${hostname}/priv.age" = {
-      file = ../../secrets/nix-serve/${hostname}/priv.age;
+      file = (dotfilesRoot + "/secrets/nix-serve/${hostname}/priv.age");
       mode = "600";
       owner = "nix-serve";
       group = "nix-serve";

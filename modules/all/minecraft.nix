@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ dotfilesRoot, config, lib, ... }:
 let
   inherit (config.ports.ports) curr_ports;
 in
@@ -20,7 +20,7 @@ in
       # This password can be used to administer your minecraft server.
       # Exact details as to how will be explained later. If you want
       # you can replace this with another password.
-      "rcon.password" = import ../../secrets/not_so_secret/minecraft/mc_geb.nix;
+      "rcon.password" = import (dotfilesRoot + "/secrets/not_so_secret/minecraft/mc_geb.nix");
       level-seed = "10292992";
     };
   };

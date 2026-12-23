@@ -1,5 +1,6 @@
 # shell/python script that automatically generates all required age definitions
 {
+  dotfilesRoot,
   inputs,
   config,
   lib,
@@ -17,7 +18,7 @@ let
     ;
   secret_files = (
     haumea.load {
-      src = ../../../secrets/networks/secrets;
+      src = (dotfilesRoot + "/secrets/networks/secrets");
       loader = haumea.loaders.verbatim;
     }
   );
@@ -32,7 +33,7 @@ in
     networking.networkmanager.ensureProfiles = {
       profiles = filterAttrs (n: _: n != "secrets") (
         haumea.load {
-          src = ../../../secrets/networks;
+          src = (dotfilesRoot + "/secrets/networks");
           loader = haumea.loaders.default;
         }
       );
@@ -70,7 +71,7 @@ in
         {
           name = pathName;
           value = {
-            file = ../../../secrets/networks/secrets/${pathName}.age;
+            file = (dotfilesRoot + "/secrets/networks/secrets/${pathName}.age");
           };
         }
       ) secret_files;

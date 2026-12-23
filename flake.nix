@@ -371,6 +371,8 @@ rec {
       ...
     }:
     let
+      # absolute path to this repository, passed to modules as `dotfilesRoot`
+      dotfilesRoot = ./.;
       forAllSystems = nixpkgs.lib.genAttrs [
         # keep-sorted start sticky_comments=no block=yes
         "aarch64-linux"
@@ -381,6 +383,7 @@ rec {
         self: super: {
           my = import ./lib {
             lib = self;
+            inherit dotfilesRoot;
           };
         }
       );
@@ -547,6 +550,7 @@ rec {
         specialArgs = {
           inherit
             inputs
+            dotfilesRoot
             sshkeys
             lib
             all_modules

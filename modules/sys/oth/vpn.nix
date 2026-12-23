@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   lib,
   config,
   pkgs,
@@ -13,7 +14,7 @@ in
   };
   config = mkIf config.my.oth.vpn.enable {
     age.secrets."openfortivpn.age" = {
-      file = ../../../secrets/openfortivpn.age;
+      file = (dotfilesRoot + "/secrets/openfortivpn.age");
       owner = "root";
       group = "root";
     };

@@ -1,5 +1,6 @@
 hostname:
 {
+  dotfilesRoot,
   config,
   lib,
   pkgs,
@@ -56,7 +57,7 @@ in
     isNormalUser = true;
   };
 
-  age.secrets."user-printer".file = ../../../secrets/user_passwords/printer.age;
+  age.secrets."user-printer".file = (dotfilesRoot + "/secrets/user_passwords/printer.age");
   networking.firewall.interfaces.wgscan.allowedTCPPortRanges = [ pasv_port_range ];
   networking.firewall.interfaces.wgscan.allowedTCPPorts = [ 21 ];
 

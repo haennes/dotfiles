@@ -1,7 +1,7 @@
-{config, lib, pkgs, ...}: {
+{ dotfilesRoot, config, lib, pkgs, ...}: {
   age.secrets = {
-    "nixvuln/home/bottoken".file = ../../secrets/nixvuln/home/bottoken.age;
-    "nixvuln/home/gpgkey".file = ../../secrets/nixvuln/home/gpgkey.age;
+    "nixvuln/home/bottoken".file = (dotfilesRoot + "/secrets/nixvuln/home/bottoken.age");
+    "nixvuln/home/gpgkey".file = (dotfilesRoot + "/secrets/nixvuln/home/gpgkey.age");
   };
   # dea restricts the nix daemon (allowed-users, set by nix-serve). The scans
   # evaluate and realise flakes through it: the module allows its own service

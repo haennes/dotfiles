@@ -1,7 +1,7 @@
-{ ... }:
+{ dotfilesRoot, ... }:
 {
   imports = [
-    ../../opts
+    (dotfilesRoot + "/opts")
     ./users
     ./watchers
     ./services

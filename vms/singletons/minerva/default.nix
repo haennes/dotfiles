@@ -1,4 +1,4 @@
-{ config, all_modules, ... }:
+{ dotfilesRoot, config, all_modules, ... }:
 let
   ips = config.ips.ips.ips.default;
   dataDir = "/var/lib/anki-sync-server";
@@ -14,7 +14,7 @@ in
     }
   ];
 
-  age.secrets."ankisync/pwhannses.age".file = ../../../secrets/ankisync/pwhannses.age;
+  age.secrets."ankisync/pwhannses.age".file = (dotfilesRoot + "/secrets/ankisync/pwhannses.age");
 
   imports = all_modules;
   is_server = true;

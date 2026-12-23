@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   lib,
   specialArgs,
@@ -76,8 +77,8 @@ in
                     name = n;
                     value = {
                       #inherit specialArgs;
-                      #config = import ../../vms/singletons/${toString n};
-                      config = import (./. + "../../../vms/singletons/${toString n}");
+                      #config = import (dotfilesRoot + "/vms/singletons/${toString n}");
+                      config = import (dotfilesRoot + "/vms/singletons/${toString n}");
                       pkgs = null;
                     };
                   }
@@ -92,8 +93,8 @@ in
                     name = "${n}_${toString i}";
                     value = {
                       #inherit specialArgs;
-                      #config = import builtins.toPath ("../../vms/instances/${toString n}_${toString i}");
-                      config = import (./. + "../../../vms/instances/${n}_${toString i}.nix");
+                      #config = import (dotfilesRoot + "/vms/instances/${n}_${toString i}.nix");
+                      config = import (dotfilesRoot + "/vms/instances/${n}_${toString i}.nix");
                       pkgs = null;
                     };
                   })

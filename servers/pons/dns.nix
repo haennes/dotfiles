@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   lib,
   inputs,
@@ -27,7 +28,7 @@ in
           mkZone = domain: {
             name = domain;
             value = {
-              data = inputs.dns.lib.toString domain (import ../../dns-zones/${domain}.nix mod_inputs);
+              data = inputs.dns.lib.toString domain (import (dotfilesRoot + "/dns-zones/${domain}.nix") mod_inputs);
             };
           };
         in

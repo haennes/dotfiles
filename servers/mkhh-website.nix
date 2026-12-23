@@ -1,5 +1,6 @@
 # runs mkhh-website, pons proxies to it (pons local primary, deus backup)
 {
+  dotfilesRoot,
   config,
   inputs,
   pkgs,
@@ -12,7 +13,7 @@ in
   # only reachable via wireguard (pons proxies to it)
   networking.firewall.interfaces.wg0.allowedTCPPorts = [ port ];
 
-  age.secrets."envffile-mkhh-website".file = ../secrets/envffile-mkhh-website.age;
+  age.secrets."envffile-mkhh-website".file = (dotfilesRoot + "/secrets/envffile-mkhh-website.age");
   systemd.services.mkhh-website = {
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];

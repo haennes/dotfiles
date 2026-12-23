@@ -1,7 +1,7 @@
-{ config, ... }:
+{ dotfilesRoot, config, ... }:
 {
   imports = [
-    ../../../modules/sys
+    (dotfilesRoot + "/modules/sys")
     ./nextcloud.nix
     ./ipfs.nix
   ];

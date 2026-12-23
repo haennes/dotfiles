@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   config,
   pkgs,
   lib,
@@ -24,7 +25,7 @@ let
     in
     [ first ] ++ optional (second != "") second;
   #TODO move to own lib
-  ids = import ../../secrets/not_so_secret/syncthing.key.nix;
+  ids = import (dotfilesRoot + "/secrets/not_so_secret/syncthing.key.nix");
   ids_attrs = mapAttrs (_: v: { id = v; }) ids;
   #sharedFolderFn = { folder_name, DirUsers, DirGroups }:
   #  "${config.services.syncthing.dataDir}/${folder_name}";

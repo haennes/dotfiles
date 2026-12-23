@@ -1,4 +1,5 @@
 {
+  dotfilesRoot,
   inputs,
   pkgs,
   lib,
@@ -21,7 +22,7 @@ in
   is_microvm = true;
 
   age.secrets."freshrss/password_hannses.age" = {
-    file = ../../../secrets/freshrss/password_hannses.age;
+    file = (dotfilesRoot + "/secrets/freshrss/password_hannses.age");
     owner = config.services.freshrss.user;
   };
 
