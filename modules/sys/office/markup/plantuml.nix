@@ -12,6 +12,6 @@ in
     default = config.my.office.markup.enable;
   };
   config = mkIf config.my.office.markup.typst.enable {
-    environment.systemPackages = with pkgs; [ plantuml-c4 ];
+    environment.systemPackages = with pkgs; [ plantuml ];
   };
 }
