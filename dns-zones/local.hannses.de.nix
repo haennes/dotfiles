@@ -38,6 +38,7 @@ in
     anki = host ips.minerva.wg2 null;
     cal = host ips.terminus.wg0 null;
     ftb = host ips.ludus.wg1 null;
+    ha = host ips.deus.wg0 null;
     hydra = host ips.pons.wg0 null;
     nix-serve = host ips.pons.wg0 null;
     rss = host ips.fons.wg0 null;

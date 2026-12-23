@@ -19,6 +19,9 @@
     ./vms.nix
     ./zfs.nix
     ./hang.nix
+    ./home-assistant.nix
+    ./home-assistant-dashboard.nix
+    ./stellantis-worker.nix
     ../mkhh-website.nix
     # keep-sorted end
   ];
