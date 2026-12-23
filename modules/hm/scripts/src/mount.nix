@@ -15,10 +15,10 @@
   	fi
   	;;
       u) # umount
-  	to_umnt=$(lsblk -e 7 -o TYPE,NAME,SIZE,MOUNTPOINTS -l | tail -n +2 | sed '/^.*[0-9]. *$/d' | sed -n '/^part\s*/p' | awk '{print $2 " " $4 " " $3}' | column -t | $DMENU " umount ")
+  	to_umnt=$(lsblk -rn -e 7 -o TYPE,NAME,SIZE,MOUNTPOINTS | awk '$1 == "part" && NF >= 4 {print $2 " " $4 " " $3}' | column -t | $DMENU " umount ")
   	if [ -n "$to_umnt" ];
   	then
-  	    ${pkgs.udisks}/bin/udisksctl unmount -b /dev/"$(echo -e $to_umnt | awk '{print $1}')"
+  	    ${pkgs.udisks}/bin/udisksctl unmount -b /dev/"$(echo -e "$to_umnt" | awk '{print $1}')"
   	fi
   	if [ $? -ne 0 ];
   	then
