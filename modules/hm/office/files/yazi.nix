@@ -39,6 +39,7 @@ in
         };
         git.enable = true;
         glow.enable = true;
+        mime.enable = true; # extension-based mime detection; fixes .xopp not opening
 
         chmod.enable = true;
         full-border.enable = true;

@@ -1980,15 +1980,16 @@
         "systems": "systems_9"
       },
       "locked": {
-        "lastModified": 1789821655,
-        "narHash": "sha256-1YNH9Na5saOTRRpC24uZ5XpKO0Gffw1NBM1iH2Whssc=",
-        "owner": "lordkekz",
+        "lastModified": 1798033070,
+        "narHash": "sha256-8VNqp4U4qyTdf0e5AnxGWy9eBX1JlYXeMwPXyowzxN8=",
+        "owner": "haennes",
         "repo": "nix-yazi-plugins",
-        "rev": "b9f83db66df98fbd13dc6a82e89662ee830d908d",
+        "rev": "2cfc2fa807ab1f1b61de903230143ae540978a3d",
         "type": "github"
       },
       "original": {
-        "owner": "lordkekz",
+        "owner": "haennes",
+        "ref": "add-mime-plugin",
         "repo": "nix-yazi-plugins",
         "type": "github"
       }

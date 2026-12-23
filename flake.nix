@@ -157,7 +157,7 @@ rec {
 
     nix-yazi-plugins = {
       #url = "github:Mcrtin/nix-yazi-plugins?ref=open-with-cmd+bookmarks";
-      url = "github:lordkekz/nix-yazi-plugins";
+      url = "github:haennes/nix-yazi-plugins?ref=add-mime-plugin";
       # url = "github:lordkekz/nix-yazi-plugins?ref=pull/71/head";
       # url = "github:haennes/nix-yazi-plugins?ref=use-upstream-pkgs";
       # url = "git+file:///home/hannses/programming/nix/nix-yazi-plugins?ref=package-whoosh";
