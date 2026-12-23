@@ -22,7 +22,7 @@ workspaceName =
   in
   pkgs.writers.writeNu "workspace-name" ''
     def has-env [name: string] {
-      ($env | get -i $name) != null
+      $name in ($env | columns)
     }
 
     def is-hyprland [] {
