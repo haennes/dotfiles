@@ -19,6 +19,7 @@ let
       "make sure ./.logs is git excluded -> not .gitignore but in the exclude file: .git/info/exclude"
       "whishes: if you have any whishes like: i whish i had a tool to do xyz use taskwarrior command to create a task for that: `task add project:infra +aigen \"<wish>\"`"
       "lessons learned: if you have a lesson learned (i.e. by me making adjustments) check if ~/.dotfiles/modules/hm/ai/tui.nix already has that and otherwise do the edit"
+      "decisions: whenever i need to decide something, ask via the interactive question/decision menu tool (multiple-choice options with a recommended default), not as a question in plain text"
       "commits: always use conventional commit messages `<type>(<scope>): <summary>` (types: feat, fix, chore, docs, refactor, test, perf, ci, build, style); the scope is roughly the path of what changed, e.g. `fix(vms/vertumnus/nixda): ...` or `feat(hm/ai): ...`"
       ""
       "- never use the bash tool unless strictly necessary."
