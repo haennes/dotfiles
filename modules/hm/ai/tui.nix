@@ -95,7 +95,7 @@ in
             "mkdir -p ./.logs" = "allow";
             "mkdir .logs" = "allow";
             "mkdir ./.logs" = "allow";
-            "spec-kittty *" = "allow";
+            "spec-kitty *" = "allow";
           };
           "edit" = "allow";
           "write" = "allow";
