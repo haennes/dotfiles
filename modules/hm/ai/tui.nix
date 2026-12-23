@@ -75,6 +75,7 @@ in
       };
       inherit context;
     };
+    home.file.".claude/skills/forgejo-pr/SKILL.md".source = ./skills/forgejo-pr/SKILL.md;
     programs.opencode-git-tools.enable = true; # broken
     programs.opencode = {
       enable = true;
