@@ -4,19 +4,47 @@ let
   firefox = "${pkgs.firefox}/bin/firefox";
 in
 ''
-  # sway-only: open a new firefox window on the focused workspace, loading the
-  # given URLs/files (xdg-open passes them as arguments). Without arguments it
-  # just opens a blank window.
+  # sway-only.
+  # - with URLs/files (xdg-open): always open a new firefox window with them on
+  #   the focused workspace.
+  # - without arguments (mod+b): focus an existing firefox window on the focused
+  #   workspace, or open a new blank one there. Never jumps to another workspace.
+
+  def is-firefox [node: record] {
+    (($node.app_id? | default "") == "firefox") or (($node.window_properties?.class? | default "") == "firefox")
+  }
+
+  # flatten the tree into { id, ws } for every firefox window
+  def find-firefox [node: record, ws: string] {
+    let here = (if ($node.type? | default "") == "workspace" { $node.name } else { $ws })
+    let own = (if (is-firefox $node) { [{ id: $node.id, ws: $here }] } else { [] })
+    let kids = (($node.nodes? | default []) ++ ($node.floating_nodes? | default []))
+    $own ++ ($kids | each {|k| find-firefox $k $here } | flatten)
+  }
+
   def main [...targets: string] {
-    # shell-quote each target for `swaymsg exec` (sh -c): wrap in '...' and
-    # turn every ' into '\'' . Built from \u{27} so no literal '' appears here.
-    let q = "\u{27}"
-    let quoted = (
-      $targets
-      | each {|t| $"($q)($t | str replace -a $q $"($q)\\($q)($q)")($q)" }
-      | str join " "
-    )
-    let args = (if ($quoted | is-empty) { "" } else { " " + $quoted })
-    ^${swaymsg} exec $"${firefox} --new-window($args)"
+    if ($targets | is-not-empty) {
+      # shell-quote each target for `swaymsg exec` (sh -c): wrap in '...' and
+      # turn every ' into '\'' . Built from \u{27} so no literal '' appears here.
+      let q = "\u{27}"
+      let quoted = (
+        $targets
+        | each {|t| $"($q)($t | str replace -a $q $"($q)\\($q)($q)")($q)" }
+        | str join " "
+      )
+      ^${swaymsg} exec $"${firefox} --new-window ($quoted)"
+      return
+    }
+
+    let current = (^${swaymsg} -t get_workspaces | from json | where focused == true | get 0.name)
+    let tree = (^${swaymsg} -t get_tree | from json)
+    let matches = (find-firefox $tree "" | where ws == $current)
+
+    if ($matches | is-empty) {
+      ^${swaymsg} exec "${firefox} --new-window"
+    } else {
+      let id = ($matches | get 0.id)
+      ^${swaymsg} $"[con_id=($id)] focus"
+    }
   }
 ''
