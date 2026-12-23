@@ -1884,26 +1884,6 @@
         "type": "github"
       }
     },
-    "nix-monitored": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791885592,
-        "narHash": "sha256-scMEPnvPiru3KHrdbkKQcLPjtgX4gsoPG2kXNc6EIZc=",
-        "owner": "ners",
-        "repo": "nix-monitored",
-        "rev": "5e2f9523e595c13d698ef06b6818454e18e6f940",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ners",
-        "repo": "nix-monitored",
-        "type": "github"
-      }
-    },
     "nix-search-tv": {
       "inputs": {
         "flake-utils": "flake-utils_7",
@@ -2846,7 +2826,6 @@
         "nix-inspect": "nix-inspect",
         "nix-joint-venture": "nix-joint-venture",
         "nix-minecraft": "nix-minecraft",
-        "nix-monitored": "nix-monitored",
         "nix-search-tv": "nix-search-tv",
         "nix-topology": "nix-topology",
         "nix-update-inputs": "nix-update-inputs",

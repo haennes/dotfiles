@@ -30,7 +30,6 @@
 
   my.hardware.fwupd.enable = false;
   my.utils.rg.enable = false;
-  my.nix.monitored.enable = false;
 
   my.desktop.monitors.builtin = "eDP-1";
 
