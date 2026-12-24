@@ -262,10 +262,6 @@ rec {
       url = "github:haennes/nh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    menu-calc = {
-      url = "github:haennes/menu-calc";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     pinentry-keepassxc = {
       # url = "github:amnore/pinentry-keepassxc";
       url = "github:haennes/pinentry-keepassxc";
@@ -363,7 +359,6 @@ rec {
       home-manager,
       home-manager-option-search,
       mcp-nixos,
-      menu-calc,
       nh,
       nix-minecraft,
       nix-topology,
