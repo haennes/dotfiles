@@ -24,8 +24,9 @@ in
 
   def main [...targets: string] {
     if ($targets | is-not-empty) {
-      # shell-quote each target for `swaymsg exec` (sh -c): wrap in '...' and
-      # turn every ' into '\'' . Built from \u{27} so no literal '' appears here.
+      # shell-quote each target for `swaymsg exec` (sh -c): wrap each in single
+      # quotes and replace every single quote with the sh escape sequence for one.
+      # Built from \u{27} so the Nix indented string never sees two quotes in a row.
       let q = "\u{27}"
       let quoted = (
         $targets
