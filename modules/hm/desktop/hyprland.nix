@@ -266,18 +266,18 @@ in
         # activate even when locked, hold = repeat
         bindle = [
           # volume keys
-          ", XF86AudioRaiseVolume, exec, $volume -i"
-          ", XF86AudioLowerVolume, exec, $volume -d"
-          ", XF86AudioMute, exec, $volume -t"
-          ", XF86AudioMicMute, exec, $volume -m"
+          ", XF86AudioRaiseVolume, exec, ${globals.volume.up}"
+          ", XF86AudioLowerVolume, exec, ${globals.volume.down}"
+          ", XF86AudioMute, exec, ${globals.volume.toggle}"
+          ", XF86AudioMicMute, exec, ${globals.volume.micToggle}"
           ", XF86AudioPlay, exec, playerctl play-pause"
           ", XF86AudioPause, exec, playerctl play-pause"
           ", XF86AudioNext, exec, playerctl next"
           ", XF86AudioPrev, exec, playerctl previous"
 
           # brightness keys
-          ", XF86MonBrightnessUp, exec, $brightness -i"
-          ", XF86MonBrightnessDown, exec, $brightness -d"
+          ", XF86MonBrightnessUp, exec, ${globals.brightness.up}"
+          ", XF86MonBrightnessDown, exec, ${globals.brightness.down}"
         ];
       };
 

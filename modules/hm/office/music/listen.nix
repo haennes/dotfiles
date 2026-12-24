@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  scripts,
+  globals,
   ...
 }:
 let
@@ -48,8 +48,8 @@ in
           "n" = next;
           "u" = prev;
           "p" = prev;
-          "j" = actions.exec "${scripts.volume} -i";
-          "k" = actions.exec "${scripts.volume} -d";
+          "j" = actions.exec globals.volume.up;
+          "k" = actions.exec globals.volume.down;
           "space" = pause;
           "g" = actions.specialToggle "music";
           "escape" = actions.reset;

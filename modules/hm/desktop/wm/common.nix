@@ -186,18 +186,18 @@ in
       "mod+mouse_wheel_up" = actions.workspaceRel (-1);
 
       # volume
-      "XF86AudioRaiseVolume" = bindle (actions.exec "${scripts.volume} -i");
-      "XF86AudioLowerVolume" = bindle (actions.exec "${scripts.volume} -d");
-      "XF86AudioMute" = bindle (actions.exec "${scripts.volume} -t");
-      "XF86AudioMicMute" = bindle (actions.exec "${scripts.volume} -m");
+      "XF86AudioRaiseVolume" = bindle (actions.exec globals.volume.up);
+      "XF86AudioLowerVolume" = bindle (actions.exec globals.volume.down);
+      "XF86AudioMute" = bindle (actions.exec globals.volume.toggle);
+      "XF86AudioMicMute" = bindle (actions.exec globals.volume.micToggle);
       "XF86AudioPlay" = bindle (actions.exec "playerctl play-pause");
       "XF86AudioPause" = bindle (actions.exec "playerctl play-pause");
       "XF86AudioNext" = bindle (actions.exec "playerctl next");
       "XF86AudioPrev" = bindle (actions.exec "playerctl previous");
 
       # brightness
-      "XF86MonBrightnessUp" = bindle (actions.exec "${scripts.brightness} -i");
-      "XF86MonBrightnessDown" = bindle (actions.exec "${scripts.brightness} -d");
+      "XF86MonBrightnessUp" = bindle (actions.exec globals.brightness.up);
+      "XF86MonBrightnessDown" = bindle (actions.exec globals.brightness.down);
 
       # layout / screenshot
       "mod+P" = actions.toggleSplit;
