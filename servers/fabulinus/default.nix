@@ -12,7 +12,6 @@
     inputs.esw-machines.nixosModules.default
     # keep-sorted end
   ];
-  users.users.root.initialPassword = "root";
   networking = {
     hostName = "fabulinus";
     useDHCP = false;
