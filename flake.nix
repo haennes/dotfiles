@@ -93,6 +93,14 @@ rec {
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
+    dmenu-nix = {
+      # TODO switch to the default branch once borbitter/dmenu.nix#3 is merged
+      # private repository: fetched over ssh
+      url = "git+ssh://forgejo@git.hannses.de/borbitter/dmenu.nix.git?ref=feat/dmenu-nix-menus";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nix-wrapper-modules.inputs.nixpkgs.follows = "nixpkgs";
+      inputs.spec-kitty.follows = ""; # dev shell only
+    };
     lazygit-nix = {
       url = "git+https://git.hannses.de/borbitter/lazygit.nix";
       inputs.nixpkgs.follows = "nixpkgs";
