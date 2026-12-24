@@ -12,6 +12,7 @@ in
     ./diff.nix
     ./fzf.nix
     ./jq.nix
+    ./leaks.nix
   ];
   options.my.utils.enable = mkEnableOption "utils" // {
     default = osConfig.my.utils.enable;

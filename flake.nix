@@ -105,6 +105,11 @@ rec {
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-inspect.url = "github:bluskript/nix-inspect";
+    # provides homeManagerModules.default (pre-push hook installer, runs from this flake's store path)
+    leaks = {
+      url = "github:haennes/leaks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     haumea.url = "github:nix-community/haumea/v0.2.2";
     haumea.inputs.nixpkgs.follows = "nixpkgs";
