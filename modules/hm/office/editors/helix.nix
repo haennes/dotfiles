@@ -19,18 +19,18 @@ let
     version = "unstable";
     src = flexSrc;
   };
-  bisonSrc = pkgs.fetchFromGitLab {
-    owner = "btuin2";
-    repo = "tree-sitter-bison";
-    rev = "main";            # pin to a commit
-    hash = lib.fakeHash;     # fill in from the build error
-  };
-  bisonGrammar = pkgs.tree-sitter.buildGrammar {
-    language = "bison";
-    version = "unstable";
-    src = bisonSrc;
-    # generate = true;      # uncomment if src/parser.c isn't committed
-  };
+  #   bisonSrc = pkgs.fetchFromGitLab { # disabled: gitlab.com/btuin2/tree-sitter-bison returns 404
+  #     owner = "btuin2";
+  #     repo = "tree-sitter-bison";
+  #     rev = "main";            # pin to a commit
+  #     hash = lib.fakeHash;     # fill in from the build error
+  #   };
+  #   bisonGrammar = pkgs.tree-sitter.buildGrammar {
+  #     language = "bison";
+  #     version = "unstable";
+  #     src = bisonSrc;
+  #     # generate = true;      # uncomment if src/parser.c isn't committed
+  #   };
 bisonFlexLsp = pkgs.buildNpmPackage {
     pname = "bison-flex-lang";
     version = "1.4.1";
@@ -315,8 +315,8 @@ in
       "helix/runtime/queries/flex".source = "${flexSrc}/queries";
       "helix/runtime/grammars/flex.so".source = "${flexGrammar}/parser";
 
-      "helix/runtime/queries/bison".source = "${bisonGrammar}/queries";
-      "helix/runtime/grammars/bison.so".source = "${bisonSrc}/parser";
+      # "helix/runtime/queries/bison".source = "${bisonSrc}/queries"; # disabled: bisonSrc 404s (see top)
+      # "helix/runtime/grammars/bison.so".source = "${bisonGrammar}/parser";
       };
 
   };
