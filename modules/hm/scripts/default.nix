@@ -33,3 +33,5 @@ lib.mapAttrs (name: value: importNixScriptNu name value) (
     inputs = scripts_input;
   }
 ))
+# menus from the dmenu.nix library (replacing the former dmenu scripts)
+// import ./menus.nix scripts_input
